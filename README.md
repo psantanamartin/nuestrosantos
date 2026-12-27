@@ -1,4 +1,4 @@
-# nuestrosantos.es
+# nuestrosantos.org
 
 Web de Nuestros Santos. Este repositorio contiene solo la web ya generada: no se edita a mano.
 

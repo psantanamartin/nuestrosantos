@@ -171,7 +171,7 @@
 {"tipo":"muerte","n":"Castillo de Cardona (Barcelona)","lat":41.9144,"lon":1.6856,"s":[["ramon-nonato","San Ramón Nonato"]]},
 {"tipo":"sepulcro","n":"Portell (Lérida)","lat":41.7418,"lon":1.3841,"s":[["ramon-nonato","San Ramón Nonato"]]},
 {"tipo":"nacimiento","n":"Mas Calbó (Reus)","lat":41.1102,"lon":1.1258,"s":[["bernardo-calbo","San Bernardo Calbó"]]},
-{"tipo":"muerte","n":"Vic (Barcelona)","lat":41.9304,"lon":2.2546,"s":[["bernardo-calbo","San Bernardo Calbó"],["francisco-coll","San Francisco Coll"],["luciano-de-vic","San Luciano"],["marciano-de-vic","San Marciano"]]},
+{"tipo":"muerte","n":"Vic (Barcelona)","lat":41.9304,"lon":2.2546,"s":[["bernardo-calbo","San Bernardo Calbó"],["francisco-coll","San Francisco Coll"]]},
 {"tipo":"sepulcro","n":"Vic (Barcelona)","lat":41.9304,"lon":2.2546,"s":[["bernardo-calbo","San Bernardo Calbó"],["joaquina-de-vedruna","Santa Joaquina de Vedruna"],["antonio-maria-claret","San Antonio María Claret"],["francisco-coll","San Francisco Coll"],["luciano-de-vic","San Luciano"],["marciano-de-vic","San Marciano"]]},
 {"tipo":"muerte","n":"Carballeda de Valdeorras (Orense)","lat":42.3761,"lon":-6.8775,"s":[["gil-de-casayo","San Gil de Casayo"]]},
 {"tipo":"nacimiento","n":"Peleas de Arriba (Zamora)","lat":41.3217,"lon":-5.7359,"s":[["fernando-iii","San Fernando"]]},

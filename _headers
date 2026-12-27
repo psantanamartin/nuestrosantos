@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/img/*
+  Cache-Control: public, max-age=86400
+
+https://nuestrosantos.:subdominio.workers.dev/*
+  X-Robots-Tag: noindex

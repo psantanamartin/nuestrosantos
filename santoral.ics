@@ -1736,18 +1736,6 @@ URL:https://nuestrosantos.org/dia/10-25.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:10-26.santoral.nuestrosantos.org
-DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20241026
-DURATION:P1D
-RRULE:FREQ=YEARLY
-SUMMARY:San Luciano\, San Marciano
-DESCRIPTION:San Luciano: https://nuestrosantos.org/santo/luciano-de-vic.h
- tml\nSan Marciano: https://nuestrosantos.org/santo/marciano-de-vic.html
-URL:https://nuestrosantos.org/dia/10-26.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:10-27.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241027

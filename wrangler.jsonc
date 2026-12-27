@@ -4,7 +4,8 @@
   "compatibility_date": "2026-12-01",
   // Las rutas solo actúan con el DNS en «Con proxy» (nube naranja). En «Solo DNS» la web vuelve a servirla GitHub Pages
   "routes": [{ "pattern": "nuestrosantos.org/*", "zone_name": "nuestrosantos.org" }],
-  "workers_dev": true,
+  // Sin dirección workers.dev: llevaría el nombre de la cuenta y duplicaría la web
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": ".",

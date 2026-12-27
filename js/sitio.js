@@ -185,6 +185,9 @@ window.Web = Object.assign({
       const otros = $('#extranjero'); if (otros) otros.hidden = !$('details.alfabeto:not([hidden])');
       $('#sin-filtro').hidden = n > 0;
     });
+    // Un enlace a un apartado plegado lo abre
+    const abrir = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.tagName == 'DETAILS') { e.open = true; e.scrollIntoView() } };
+    abrir(); addEventListener('hashchange', abrir);
     // Índice de la ficha: marca el apartado que se está leyendo
     const enlaces = $$('.indice a');
     if (enlaces.length && 'IntersectionObserver' in window) {

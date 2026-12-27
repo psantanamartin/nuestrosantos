@@ -57,7 +57,7 @@
       const pintar = () => {
         for (const t in COLOR) {
           capas[t]?.remove(); capas[t] = L.layerGroup();
-          const sitios = d.filter(x => x.tipo == t).sort((a, b) => b.s.length - a.s.length), lejos = innerWidth < 700 ? 26 : 20, juntos = [];
+          const sitios = d.filter(x => x.tipo == t).sort((a, b) => b.s.length - a.s.length), lejos = innerWidth < 700 ? 36 : 28, juntos = [];
           for (const p of sitios) {
             p.xy = m.latLngToLayerPoint([p.lat, p.lon]);
             p.caja = () => hacer('div', {}, hacer('b', { textContent: p.n }), hacer('div', { textContent: `${NOMBRE[t]}, ${Web.plural(p.s.length)}` }), hacer('ul', {}, ...p.s.map(([u, n]) => hacer('li', {}, hacer('a', { href: Web.url(`/santo/${u}.html`), textContent: n })))));

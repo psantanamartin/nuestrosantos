@@ -423,5 +423,17 @@
 {"t":"Estado de vida","n":"Otros presbíteros","c":10,"u":"/estado/presbiteros.html"},
 {"t":"Estado de vida","n":"Diáconos","c":5,"u":"/estado/diaconos.html"},
 {"t":"Estado de vida","n":"Monjes y monjas","c":37,"u":"/estado/monjes.html"},
-{"t":"Estado de vida","n":"Ermitaños","c":21,"u":"/estado/ermitanos.html"}
+{"t":"Estado de vida","n":"Ermitaños","c":21,"u":"/estado/ermitanos.html"},
+{"t":"Mártires","n":"Imperio romano","g":"romano","c":46,"u":"/persecucion/romano.html"},
+{"t":"Mártires","n":"Reinos vándalo y visigodo","g":"arrianos","c":5,"u":"/persecucion/arrianos.html"},
+{"t":"Mártires","n":"Al-Ándalus y otros poderes musulmanes medievales","g":"al-andalus","c":50,"u":"/persecucion/al-andalus.html"},
+{"t":"Mártires","n":"Japón","g":"japon","c":8,"u":"/persecucion/japon.html"},
+{"t":"Mártires","n":"China","g":"china","c":6,"u":"/persecucion/china.html"},
+{"t":"Mártires","n":"Vietnam","g":"vietnam","c":11,"u":"/persecucion/vietnam.html"},
+{"t":"Mártires","n":"América en el siglo XVII","g":"america","c":3,"u":"/persecucion/america.html"},
+{"t":"Mártires","n":"Matanza de Damasco (1860)","g":"damasco","c":7,"u":"/persecucion/damasco.html"},
+{"t":"Mártires","n":"Revolución de Asturias (1934)","g":"asturias","c":9,"u":"/persecucion/asturias.html"},
+{"t":"Mártires","n":"Guerra civil española (1936-1939)","g":"guerra-civil","c":2,"u":"/persecucion/guerra-civil.html"},
+{"t":"Mártires","n":"Otros perseguidores","g":"otros","c":2,"u":"/persecucion/otros.html"},
+{"t":"Mártires","n":"Sin determinar","g":"sin-determinar","c":5,"u":"/persecucion/sin-determinar.html"}
 ]

@@ -5,7 +5,7 @@ Web.alCargar.push(() => {
   const FILTROS = {
     vinc: s => s.v,
     prov: (s, v) => s.p == v, siglo: (s, v) => s.s == v, orden: (s, v) => s.o?.includes(v), estado: (s, v) => s.c?.includes(v), sexo: (s, v) => s.x == v,
-    martir: (s, v) => s.k == v, culto: (s, v) => s.r == v, mes: (s, v) => s.f?.[0] == v, foto: (s, v) => !!s.i == (v == '1')
+    martir: (s, v) => s.k == v, persec: (s, v) => s.g == v, culto: (s, v) => s.r == v, mes: (s, v) => s.f?.[0] == v, foto: (s, v) => !!s.i == (v == '1')
   };
   const claves = Object.keys(FILTROS), PASO = 60;
   let todos = [], hallados = [], puestos = 0, vista = 'lista', elegido = false;
@@ -35,7 +35,7 @@ Web.alCargar.push(() => {
     const clave = { f: (a, b) => dia(a) - dia(b), a: () => 0, s: (a, b) => epoca(a) < epoca(b) ? -1 : epoca(a) > epoca(b) ? 1 : 0 }[por];
     const casan = $('#q').value.trim() ? Web.hallar(todos, $('#q').value) : todos;
     // Los vinculados a España solo salen si se piden con el filtro o se busca una palabra: no se mezclan en la lista general
-    const base = $('#q').value.trim() || $('#vinc').value ? todos : todos.filter(s => !s.v);
+    const base = $('#q').value.trim() || $('#vinc').value || $('#persec').value ? todos : todos.filter(s => !s.v);
     hallados = casan.filter(s => (s.v ? base == todos : true) && v.every(([c, x]) => FILTROS[c](s, x)));
     hallados.sort((a, b) => (p.length && !elegido ? Web.parecido(a, p) - Web.parecido(b, p) : 0) || clave(a, b) || (a.n < b.n ? -1 : 1));
     puestos = 0; $('#resultados').replaceChildren(); $('#resultados').className = 'lista' + (vista == 'galeria' ? ' galeria' : ''); mas();
@@ -47,6 +47,12 @@ Web.alCargar.push(() => {
       if (l.length) $('#parecidos').prepend('¿Buscabas ', ...l.flatMap((x, i) => [i ? ', ' : '', hacer('a', { href: Web.url(x.u), textContent: x.n })]), '? ');
     }).catch(() => { });
     $('#nada p:last-child').hidden = !otros;
+    // «Moros» o «comunistas» llevan a los grupos de mártires, donde se explica quién los mató
+    const pe = Web.perseguidor(buscado), grupos = pe?.g || ($('#persec').value ? [$('#persec').value] : []), aviso = $('#perseguidor'); aviso.hidden = true;
+    if (grupos.length && hallados.length) Web.datos('atajos.json').then(a => {
+      if ($('#q').value != buscado) return;
+      aviso.replaceChildren('Mártires por perseguidor: ', ...a.filter(x => grupos.includes(x.g)).flatMap((x, i) => [i ? ', ' : '', hacer('a', { href: Web.url(x.u), textContent: x.n })]), '.'); aviso.hidden = false;
+    }).catch(() => { });
     // Si buscan a un santo que no está en la colección, se dice por qué
     const hueco = $('#ausentes'); hueco.replaceChildren();
     if (p.length && !todos.some(s => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))))) Web.datos('ausentes.json').then(d => {

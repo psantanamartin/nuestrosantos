@@ -52,7 +52,28 @@ window.Web = Object.assign({
     for (const l of [r, d]) for (const q of [p, p.map(raiz)]) { const h = l.filter(s => casa(s, q)); if (h.length) return h }
     return [];
   };
+  /* Mártires por perseguidor, con las palabras corrientes: «mártires romanos», «moros», «comunistas». Las claves son las de PERSECUCIONES (web/lectura.py).
+     Los nombres de país solo valen junto a «mártires» o «perseguidos»: a solas, «Japón» busca el lugar */
+  const PERSEGUIDORES = [
+    [/\b(imperio romano|romanos|roman[oa]s? paganos|emperadores( romanos)?)\b/, ['romano']],
+    [/\barrianos\b/, ['arrianos']],
+    [/\b(musulmanes|mahometanos|islam)\b/, ['al-andalus', 'damasco']],
+    [/\b(moros|sarracenos|arabes|andalusies|al[- ]andalus|califas|emires)\b/, ['al-andalus']],
+    [/\b(turcos|otomanos|drusos)\b/, ['damasco']],
+    [/\b(japoneses|nipones|samurais)\b/, ['japon']], [/\bchinos\b/, ['china']], [/\b(vietnamitas|annamitas|tonkineses)\b/, ['vietnam']],
+    [/\b(comunistas|rojos|marxistas|socialistas|anarquistas|milicianos|republicanos)\b/, ['asturias', 'guerra-civil']],
+    [/\b(revolucionarios|revolucion( de)?( asturias| octubre)?( de)?( 1934)?)\b/, ['asturias']]
+  ], CON_MARTIR = [[/\broma\b/, ['romano']], [/\bjapon\b/, ['japon']], [/\bchina\b/, ['china']], [/\b(vietnam|tonkin)\b/, ['vietnam']], [/\bamerica\b/, ['america']], [/\bguerra civil( espanola)?\b/, ['guerra-civil']]];
+  /* { g: grupos, resto: lo demás que se ha escrito }, o null si no se pregunta por un perseguidor */
+  const perseguidor = texto => {
+    const MARTIR = /\b(martir(es)?|martirizad[oa]s?|martirio|persegui(dor|dores|d[oa]s?)|persecucion(es)?|matad[oa]s|asesinad[oa]s|muert[oa]s|mataron|victimas)\b/g;
+    const t = norma(texto), es = [...PERSEGUIDORES, ...(t.match(MARTIR) ? CON_MARTIR : [])].find(([re]) => re.test(t));
+    return es ? { g: es[1], resto: jugo(t.replace(es[0], ' ').replace(MARTIR, ' ')) } : null;
+  };
   const hallar = (d, texto) => {
+    const pe = perseguidor(texto);
+    if (pe) for (const q of [pe.resto, pe.resto.map(raiz)]) { const r = d.filter(s => pe.g.includes(s.g) && casa(s, q)); if (r.length) return r }
+    if (/^\s*(los |santos )*martires\s*$/.test(norma(texto))) return d.filter(s => s.k);
     const f = fechaDe(texto); if (f) return d.filter(s => s.f && s.f[0] == f[0] && s.f[1] == f[1]);
     const sg = norma(texto).match(/\bsiglo ([ivx]+|\d{1,2})\b/);
     if (sg) {
@@ -61,7 +82,8 @@ window.Web = Object.assign({
     }
     const p = claves(texto);
     for (const q of [p, p.map(raiz)]) { const r = d.filter(s => casa(s, q)); if (r.length) return r }
-    return preguntar(d, texto);
+    const r = preguntar(d, texto);
+    return r.length || !pe ? r : d.filter(s => pe.g.includes(s.g));
   };
   const distancia = (a, b) => { let f = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const g = [i]; for (let j = 1; j <= b.length; j++) g[j] = Math.min(g[j - 1] + 1, f[j] + 1, f[j - 1] + (a[i - 1] != b[j - 1])); f = g } return f[b.length] };
   /* Nombres parecidos a lo escrito, para cuando no hay resultados */
@@ -78,7 +100,7 @@ window.Web = Object.assign({
       .sort((x, y) => x[0] - y[0] || y[1].c - x[1].c).filter((x, i, l) => x[0] <= .26 && x[0] < l[0][0] + .08 && l.findIndex(y => y[1].n == x[1].n) == i).slice(0, 3).map(x => x[1]);
   };
   const parecido = (s, p) => p.every(x => s.zt.split(' ').includes(x)) ? 0 : p.every(x => s.zt.split(' ').some(t => t.startsWith(x))) ? .5 : p.every(x => s.zt.includes(x) || formas(x).some(y => sonido(s.t).includes(sonido(y)))) ? 1 : p.every(x => norma(s.l).includes(x)) ? 2 : 3;
-  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, claves, dia, mini, plural, santos, hallar, parecidos, lugares, parecido, guardado, MESES });
+  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, claves, dia, mini, plural, santos, hallar, perseguidor, parecidos, lugares, parecido, guardado, MESES });
 
   const mis = () => { try { return JSON.parse(guardado('mis-santos')) || [] } catch (e) { return [] } };
   const aviso = (boton, texto) => { const s = $('span', boton), t = s.textContent; s.textContent = texto; setTimeout(() => { s.textContent = t }, 2000) };
@@ -109,7 +131,8 @@ window.Web = Object.assign({
       const [d, a] = await Promise.all([santos(), datos('atajos.json')]);
       if (campo.value != texto) return;
       let suyos = hallar(d, texto).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
-      let sitios = a.filter(x => [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
+      const pe = perseguidor(texto);
+      let sitios = a.filter(x => pe?.g.includes(x.g) || [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => (pe ? pe.g.includes(y.g) - pe.g.includes(x.g) : 0) || norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
       if (!suyos.length && !sitios.length) { sitios = lugares(a, texto); suyos = parecidos(d, texto) }
       const filas = [...suyos.slice(0, 6).map(s => [`/santo/${s.u}.html`, s.t, [s.v && 'Vinculado a España', s.f && dia(s.f), s.l].filter(Boolean).join(' · '), mini(s)]),
         ...sitios.map(x => [x.u, x.n, `${x.t}${x.d && x.d != x.n ? ' de ' + x.d : ''}, ${plural(x.c)}`])];

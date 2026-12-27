@@ -3,6 +3,7 @@ Web.alCargar.push(() => {
   const { $, $$, hacer } = Web;
   if (!$('#buscador')) return;
   const FILTROS = {
+    vinc: s => s.v,
     prov: (s, v) => s.p == v, siglo: (s, v) => s.s == v, orden: (s, v) => s.o?.includes(v), estado: (s, v) => s.c?.includes(v), sexo: (s, v) => s.x == v,
     martir: (s, v) => s.k == v, culto: (s, v) => s.r == v, mes: (s, v) => s.f?.[0] == v, foto: (s, v) => !!s.i == (v == '1')
   };
@@ -33,10 +34,12 @@ Web.alCargar.push(() => {
     const dia = s => s.f ? s.f[0] * 31 + s.f[1] : 999, epoca = s => s.m ? s.m.padStart(4, '0') : String(s.s * 100 - 50).padStart(4, '0');
     const clave = { f: (a, b) => dia(a) - dia(b), a: () => 0, s: (a, b) => epoca(a) < epoca(b) ? -1 : epoca(a) > epoca(b) ? 1 : 0 }[por];
     const casan = $('#q').value.trim() ? Web.hallar(todos, $('#q').value) : todos;
-    hallados = casan.filter(s => v.every(([c, x]) => FILTROS[c](s, x)));
+    // Los vinculados a España solo salen si se piden con el filtro o se busca una palabra: no se mezclan en la lista general
+    const base = $('#q').value.trim() || $('#vinc').value ? todos : todos.filter(s => !s.v);
+    hallados = casan.filter(s => (s.v ? base == todos : true) && v.every(([c, x]) => FILTROS[c](s, x)));
     hallados.sort((a, b) => (p.length && !elegido ? Web.parecido(a, p) - Web.parecido(b, p) : 0) || clave(a, b) || (a.n < b.n ? -1 : 1));
     puestos = 0; $('#resultados').replaceChildren(); $('#resultados').className = 'lista' + (vista == 'galeria' ? ' galeria' : ''); mas();
-    $('#recuento').textContent = Web.plural(hallados.length) + (hallados.length < todos.length ? ` de ${todos.length}` : ''); $('#nada').hidden = hallados.length > 0;
+    $('#recuento').textContent = Web.plural(hallados.length) + (hallados.length < base.length ? ` de ${base.length}` : ''); $('#nada').hidden = hallados.length > 0;
     const otros = hallados.length ? [] : casan.length ? null : Web.parecidos(todos, $('#q').value);
     $('#parecidos').replaceChildren(...(otros ? otros.flatMap((s, i) => [i ? ', ' : '¿Buscabas a ', hacer('a', { href: Web.url(`/santo/${s.u}.html`), textContent: s.t })]).concat(otros.length ? '?' : []) : [`Con esos filtros no queda ninguno; sin ellos hay ${casan.length}.`]));
     $('#nada p:last-child').hidden = !otros;

@@ -80,7 +80,7 @@ window.Web = Object.assign({
       if (campo.value != texto) return;
       const suyos = hallar(d, texto).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
       const sitios = a.filter(x => [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
-      const filas = [...suyos.slice(0, 6).map(s => [`/santo/${s.u}.html`, s.t, [s.f && dia(s.f), s.l].filter(Boolean).join(' · '), mini(s)]),
+      const filas = [...suyos.slice(0, 6).map(s => [`/santo/${s.u}.html`, s.t, [s.v && 'Vinculado a España', s.f && dia(s.f), s.l].filter(Boolean).join(' · '), mini(s)]),
         ...sitios.map(x => [x.u, x.n, `${x.t}${x.d && x.d != x.n ? ' de ' + x.d : ''}, ${plural(x.c)}`])];
       if (suyos.length > 6) filas.push(['/santos.html?q=' + encodeURIComponent(texto), `Ver los ${suyos.length} santos`, '']);
       caja.replaceChildren(...filas.map(([u, t, det, im], i) => { const li = hacer('li', { id: caja.id + i }, hacer('a', { href: Web.url(u), tabIndex: -1 }, ...(im ? [im] : []), hacer('span', {}, t, hacer('small', { textContent: det })))); li.firstChild.dataset.ruta = u; li.setAttribute('role', 'option'); return li }));
@@ -117,7 +117,7 @@ window.Web = Object.assign({
       const r = b.getBoundingClientRect(), g = hacer('div', { id: 'globo', textContent: b.dataset.glosa, role: 'status' });
       b.dataset.abierta = 1; document.body.append(g);
       g.style.left = Math.max(12, Math.min(r.left, innerWidth - g.offsetWidth - 12)) + scrollX + 'px'; g.style.top = r.bottom + scrollY + 8 + 'px';
-    } else if (en('[data-azar]')) { e.preventDefault(); santos().then(d => Web.ir(`/santo/${d[Math.floor(Math.random() * d.length)].u}.html`)) }
+    } else if (en('[data-azar]')) { e.preventDefault(); santos().then(t => { const d = t.filter(s => !s.v); Web.ir(`/santo/${d[Math.floor(Math.random() * d.length)].u}.html`) }) }
     else if (b = en('[data-compartir]')) {
       if (navigator.share) navigator.share({ title: b.dataset.titulo, url: b.dataset.compartir }).catch(x => { if (x.name != 'AbortError') copiar(b.dataset.compartir, b, 'Enlace copiado') });
       else copiar(b.dataset.compartir, b, 'Enlace copiado');
@@ -212,13 +212,13 @@ window.Web = Object.assign({
     });
   });
 
-  Web.fila = s => hacer('li', {}, hacer('a', { href: Web.url(`/santo/${s.u}.html`) }, mini(s), hacer('span', {}, hacer('b', { textContent: s.t }), hacer('small', { textContent: [s.f && dia(s.f), s.l, 'siglo ' + 'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(' ')[s.s - 1]].filter(Boolean).join(' · ') }))));
+  Web.fila = s => hacer('li', {}, hacer('a', { href: Web.url(`/santo/${s.u}.html`) }, mini(s), hacer('span', {}, hacer('b', { textContent: s.t }), hacer('small', { textContent: [s.v && 'Vinculado a España', s.f && dia(s.f), s.l, 'siglo ' + 'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI'.split(' ')[s.s - 1]].filter(Boolean).join(' · ') }))));
 
   /* Portada: el santo de hoy (o la próxima fiesta) en el arco y las siguientes en la lista */
   function portada(hoy) {
     santos().then(d => {
       const n = f => f[0] * 31 + f[1], de = hoy[0] * 31 + hoy[1], por = {};
-      for (const s of d) if (s.f) (por[n(s.f)] ??= []).push(s);
+      for (const s of d) if (s.f && !s.v) (por[n(s.f)] ??= []).push(s);
       const orden = Object.keys(por).map(Number).sort((a, b) => (a - de + 403) % 403 - (b - de + 403) % 403);
       const [k, ...resto] = orden, L = por[k], s = L.find(x => x.i) || L[0], es = k == de, r = `/dia/${String(s.f[0]).padStart(2, 0)}-${String(s.f[1]).padStart(2, 0)}.html`;
       $('#hoy-imagen').setAttribute('href', Web.url(s.i ? s.i.replace('/img/mini/', '/img/santos/').replace('?width=250', '?width=500') : '/marca/figura.svg'));

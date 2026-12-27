@@ -71,9 +71,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240112
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santo Martino de León
+SUMMARY:Santo Martino de León\, San Vitorián
 DESCRIPTION:Santo Martino de León: https://nuestrosantos.org/santo/marti
- no-de-leon.html
+ no-de-leon.html\nSan Vitorián: https://nuestrosantos.org/santo/vitorian-
+ de-asan.html
 URL:https://nuestrosantos.org/dia/01-12.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -111,6 +112,18 @@ SUMMARY:San Francisco Fernández de Capillas
 DESCRIPTION:San Francisco Fernández de Capillas: https://nuestrosantos.o
  rg/santo/francisco-fernandez-de-capillas.html
 URL:https://nuestrosantos.org/dia/01-15.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:01-21.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240121
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Fructuoso\, san Augurio y san Eulogio
+DESCRIPTION:San Fructuoso\, san Augurio y san Eulogio: https://nuestrosan
+ tos.org/santo/fructuoso-de-tarragona.html
+URL:https://nuestrosantos.org/dia/01-21.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -188,14 +201,27 @@ URL:https://nuestrosantos.org/dia/01-29.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:01-30.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240130
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Lesmes
+DESCRIPTION:San Lesmes: https://nuestrosantos.org/santo/lesmes-de-burgos.
+ html
+URL:https://nuestrosantos.org/dia/01-30.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:02-01.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240201
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Raimundo de Fitero
+SUMMARY:San Raimundo de Fitero\, San Cecilio
 DESCRIPTION:San Raimundo de Fitero: https://nuestrosantos.org/santo/raimu
- ndo-de-fitero.html
+ ndo-de-fitero.html\nSan Cecilio: https://nuestrosantos.org/santo/cecilio-
+ de-granada.html
 URL:https://nuestrosantos.org/dia/02-01.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -225,6 +251,18 @@ DESCRIPTION:San Francisco Blanco: https://nuestrosantos.org/santo/francis
  uestrosantos.org/santo/martin-de-la-ascension.html\nSan Pedro Bautista: h
  ttps://nuestrosantos.org/santo/pedro-bautista-blasquez.html
 URL:https://nuestrosantos.org/dia/02-06.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:02-09.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240209
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Miguel Febres Cordero
+DESCRIPTION:San Miguel Febres Cordero: https://nuestrosantos.org/santo/mi
+ guel-febres-cordero.html
+URL:https://nuestrosantos.org/dia/02-09.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -312,6 +350,18 @@ URL:https://nuestrosantos.org/dia/02-26.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:03-01.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240301
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Rosendo
+DESCRIPTION:San Rosendo: https://nuestrosantos.org/santo/rosendo-de-celan
+ ova.html
+URL:https://nuestrosantos.org/dia/03-01.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:03-03.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240303
@@ -342,10 +392,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240308
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Veremundo\, San Faustino Míguez
+SUMMARY:San Veremundo\, San Faustino Míguez\, San Juan de Dios
 DESCRIPTION:San Veremundo: https://nuestrosantos.org/santo/veremundo-de-i
  rache.html\nSan Faustino Míguez: https://nuestrosantos.org/santo/faustin
- o-miguez.html
+ o-miguez.html\nSan Juan de Dios: https://nuestrosantos.org/santo/juan-de-
+ dios.html
 URL:https://nuestrosantos.org/dia/03-08.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -392,9 +443,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240315
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santa Leocricia de Córdoba
+SUMMARY:Santa Leocricia de Córdoba\, Santa Madrona
 DESCRIPTION:Santa Leocricia de Córdoba: https://nuestrosantos.org/santo/
- leocricia-de-cordoba.html
+ leocricia-de-cordoba.html\nSanta Madrona: https://nuestrosantos.org/santo
+ /madrona-de-barcelona.html
 URL:https://nuestrosantos.org/dia/03-15.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -416,9 +468,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240320
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santa María Josefa Sancho de Guerra
+SUMMARY:Santa María Josefa Sancho de Guerra\, San Martín de Braga
 DESCRIPTION:Santa María Josefa Sancho de Guerra: https://nuestrosantos.o
- rg/santo/maria-josefa-sancho-de-guerra.html
+ rg/santo/maria-josefa-sancho-de-guerra.html\nSan Martín de Braga: https:
+ //nuestrosantos.org/santo/martin-de-braga.html
 URL:https://nuestrosantos.org/dia/03-20.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -445,6 +498,18 @@ SUMMARY:San Braulio
 DESCRIPTION:San Braulio: https://nuestrosantos.org/santo/braulio-de-zarag
  oza.html
 URL:https://nuestrosantos.org/dia/03-26.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:04-01.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240401
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Tesifonte
+DESCRIPTION:San Tesifonte: https://nuestrosantos.org/santo/tesifonte-de-b
+ erja.html
+URL:https://nuestrosantos.org/dia/04-01.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -639,10 +704,35 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240502
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San José María Rubio
+SUMMARY:San José María Rubio\, San Segundo
 DESCRIPTION:San José María Rubio: https://nuestrosantos.org/santo/jose-
- maria-rubio.html
+ maria-rubio.html\nSan Segundo: https://nuestrosantos.org/santo/segundo-de
+ -avila.html
 URL:https://nuestrosantos.org/dia/05-02.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:05-06.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240506
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Pedro Nolasco
+DESCRIPTION:San Pedro Nolasco: https://nuestrosantos.org/santo/pedro-nola
+ sco.html
+URL:https://nuestrosantos.org/dia/05-06.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:05-09.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240509
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Gregorio Ostiense
+DESCRIPTION:San Gregorio Ostiense: https://nuestrosantos.org/santo/gregor
+ io-ostiense.html
+URL:https://nuestrosantos.org/dia/05-09.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -651,9 +741,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240510
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Juan de Ávila
+SUMMARY:San Juan de Ávila\, San Amaro
 DESCRIPTION:San Juan de Ávila: https://nuestrosantos.org/santo/juan-de-a
- vila.html
+ vila.html\nSan Amaro: https://nuestrosantos.org/santo/amaro-de-burgos.htm
+ l
 URL:https://nuestrosantos.org/dia/05-10.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -699,11 +790,14 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240515
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Indalecio\, San Witesindo\, San Isidro Labrador
+SUMMARY:San Indalecio\, San Witesindo\, San Isidro Labrador\, San Torcuat
+ o\, San Eufrasio\, San Hesiquio
 DESCRIPTION:San Indalecio: https://nuestrosantos.org/santo/indalecio.html
  \nSan Witesindo: https://nuestrosantos.org/santo/witesindo-de-cabra.html\
  nSan Isidro Labrador: https://nuestrosantos.org/santo/isidro-labrador.htm
- l
+ l\nSan Torcuato: https://nuestrosantos.org/santo/torcuato.html\nSan Eufra
+ sio: https://nuestrosantos.org/santo/eufrasio-de-iliturgi.html\nSan Hesiq
+ uio: https://nuestrosantos.org/santo/hesiquio-de-cazorla.html
 URL:https://nuestrosantos.org/dia/05-15.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -934,6 +1028,18 @@ URL:https://nuestrosantos.org/dia/06-15.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:06-18.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240618
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Ciriaco y santa Paula
+DESCRIPTION:San Ciriaco y santa Paula: https://nuestrosantos.org/santo/ci
+ riaco-y-paula.html
+URL:https://nuestrosantos.org/dia/06-18.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:06-19.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240619
@@ -943,6 +1049,18 @@ SUMMARY:San Lamberto
 DESCRIPTION:San Lamberto: https://nuestrosantos.org/santo/lamberto-de-zar
  agoza.html
 URL:https://nuestrosantos.org/dia/06-19.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:06-21.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240621
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Ramón de Roda
+DESCRIPTION:San Ramón de Roda: https://nuestrosantos.org/santo/ramon-de-
+ roda.html
+URL:https://nuestrosantos.org/dia/06-21.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1158,10 +1276,12 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240720
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San José María Díaz Sanjurjo\, San Pablo de San Zoilo
+SUMMARY:San José María Díaz Sanjurjo\, San Pablo de San Zoilo\, Santa 
+ Librada
 DESCRIPTION:San José María Díaz Sanjurjo: https://nuestrosantos.org/sa
  nto/jose-maria-diaz-sanjurjo.html\nSan Pablo de San Zoilo: https://nuestr
- osantos.org/santo/pablo-de-san-zoilo.html
+ osantos.org/santo/pablo-de-san-zoilo.html\nSanta Librada: https://nuestro
+ santos.org/santo/librada.html
 URL:https://nuestrosantos.org/dia/07-20.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1183,10 +1303,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240725
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Teodomiro\, Santa Carmen Sallés
+SUMMARY:San Teodomiro\, Santa Carmen Sallés\, Santiago el Mayor
 DESCRIPTION:San Teodomiro: https://nuestrosantos.org/santo/teodomiro-de-c
  armona.html\nSanta Carmen Sallés: https://nuestrosantos.org/santo/carmen
- -salles.html
+ -salles.html\nSantiago el Mayor: https://nuestrosantos.org/santo/santiago
+ -el-mayor.html
 URL:https://nuestrosantos.org/dia/07-25.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1197,14 +1318,15 @@ DTSTART;VALUE=DATE:20240727
 DURATION:P1D
 RRULE:FREQ=YEARLY
 SUMMARY:Santa Juliana\, Santa Semproniana\, San Aurelio\, San Félix de C
- órdoba\, Santa Liliosa\, Santa Natalia
+ órdoba\, Santa Liliosa\, Santa Natalia\, San Cucufate
 DESCRIPTION:Santa Juliana: https://nuestrosantos.org/santo/juliana-de-mat
  aro.html\nSanta Semproniana: https://nuestrosantos.org/santo/semproniana-
  de-mataro.html\nSan Aurelio: https://nuestrosantos.org/santo/aurelio-de-c
  ordoba.html\nSan Félix de Córdoba: https://nuestrosantos.org/santo/feli
  x-de-cordoba.html\nSanta Liliosa: https://nuestrosantos.org/santo/liliosa
  -de-cordoba.html\nSanta Natalia: https://nuestrosantos.org/santo/natalia-
- de-cordoba.html
+ de-cordoba.html\nSan Cucufate: https://nuestrosantos.org/santo/cucufate.h
+ tml
 URL:https://nuestrosantos.org/dia/07-27.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1233,13 +1355,26 @@ URL:https://nuestrosantos.org/dia/07-31.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:08-01.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240801
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Félix
+DESCRIPTION:San Félix: https://nuestrosantos.org/santo/felix-de-gerona.h
+ tml
+URL:https://nuestrosantos.org/dia/08-01.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:08-02.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240802
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santa Centola
-DESCRIPTION:Santa Centola: https://nuestrosantos.org/santo/centola.html
+SUMMARY:Santa Centola\, San Pedro de Osma
+DESCRIPTION:Santa Centola: https://nuestrosantos.org/santo/centola.html\n
+ San Pedro de Osma: https://nuestrosantos.org/santo/pedro-de-osma.html
 URL:https://nuestrosantos.org/dia/08-02.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1249,9 +1384,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240806
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Justo\, San Pastor
+SUMMARY:San Justo\, San Pastor\, San Esteban de Cardeña y compañeros
 DESCRIPTION:San Justo: https://nuestrosantos.org/santo/justo-de-alcala.ht
- ml\nSan Pastor: https://nuestrosantos.org/santo/pastor-de-alcala.html
+ ml\nSan Pastor: https://nuestrosantos.org/santo/pastor-de-alcala.html\nSa
+ n Esteban de Cardeña y compañeros: https://nuestrosantos.org/santo/este
+ ban-de-cardena-y-companeros.html
 URL:https://nuestrosantos.org/dia/08-06.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1322,9 +1459,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240819
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Ezequiel Moreno
+SUMMARY:San Ezequiel Moreno\, San Magín
 DESCRIPTION:San Ezequiel Moreno: https://nuestrosantos.org/santo/ezequiel
- -moreno.html
+ -moreno.html\nSan Magín: https://nuestrosantos.org/santo/magin-de-tarrag
+ ona.html
 URL:https://nuestrosantos.org/dia/08-19.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1350,11 +1488,12 @@ DTSTART;VALUE=DATE:20240821
 DURATION:P1D
 RRULE:FREQ=YEARLY
 SUMMARY:San Bernardo de Alcira\, Santa Gracia de Alcira\, Santa María de
-  Alcira
+  Alcira\, San Bonoso y san Maximiano
 DESCRIPTION:San Bernardo de Alcira: https://nuestrosantos.org/santo/berna
  rdo-de-alcira.html\nSanta Gracia de Alcira: https://nuestrosantos.org/san
  to/gracia-de-alcira.html\nSanta María de Alcira: https://nuestrosantos.o
- rg/santo/maria-de-alcira.html
+ rg/santo/maria-de-alcira.html\nSan Bonoso y san Maximiano: https://nuestr
+ osantos.org/santo/bonoso-y-maximiano.html
 URL:https://nuestrosantos.org/dia/08-21.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1364,9 +1503,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240825
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San José de Calasanz
+SUMMARY:San José de Calasanz\, San Ginés de la Jara
 DESCRIPTION:San José de Calasanz: https://nuestrosantos.org/santo/jose-d
- e-calasanz.html
+ e-calasanz.html\nSan Ginés de la Jara: https://nuestrosantos.org/santo/g
+ ines-de-la-jara.html
 URL:https://nuestrosantos.org/dia/08-25.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1389,9 +1529,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240827
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Licerio de Couserans
+SUMMARY:San Licerio de Couserans\, Osio de Córdoba
 DESCRIPTION:San Licerio de Couserans: https://nuestrosantos.org/santo/lic
- erio-de-couserans.html
+ erio-de-couserans.html\nOsio de Córdoba: https://nuestrosantos.org/santo
+ /osio-de-cordoba.html
 URL:https://nuestrosantos.org/dia/08-27.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1631,9 +1772,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241009
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Luis Bertrán
+SUMMARY:San Luis Bertrán\, San Benito de Jesús
 DESCRIPTION:San Luis Bertrán: https://nuestrosantos.org/santo/luis-bertr
- an.html
+ an.html\nSan Benito de Jesús: https://nuestrosantos.org/santo/benito-de-
+ jesus.html
 URL:https://nuestrosantos.org/dia/10-09.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1643,9 +1785,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241010
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santo Tomás de Villanueva
+SUMMARY:Santo Tomás de Villanueva\, San Daniel y compañeros\, mártires
+  de Ceuta
 DESCRIPTION:Santo Tomás de Villanueva: https://nuestrosantos.org/santo/t
- omas-de-villanueva.html
+ omas-de-villanueva.html\nSan Daniel y compañeros\, mártires de Ceuta: h
+ ttps://nuestrosantos.org/santo/daniel-y-companeros-martires-de-ceuta.html
 URL:https://nuestrosantos.org/dia/10-10.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1659,6 +1803,18 @@ SUMMARY:Santa María Soledad Torres Acosta
 DESCRIPTION:Santa María Soledad Torres Acosta: https://nuestrosantos.org
  /santo/maria-soledad-torres-acosta.html
 URL:https://nuestrosantos.org/dia/10-11.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:10-13.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20241013
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Fausto\, san Jenaro y san Marcial
+DESCRIPTION:San Fausto\, san Jenaro y san Marcial: https://nuestrosantos.
+ org/santo/fausto-jenaro-y-marcial.html
+URL:https://nuestrosantos.org/dia/10-13.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -1755,9 +1911,9 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241029
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Narciso
+SUMMARY:San Narciso\, San Marcelo
 DESCRIPTION:San Narciso: https://nuestrosantos.org/santo/narciso-de-geron
- a.html
+ a.html\nSan Marcelo: https://nuestrosantos.org/santo/marcelo-de-leon.html
 URL:https://nuestrosantos.org/dia/10-29.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1808,9 +1964,11 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241103
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Gaudioso\, San Pirminio
+SUMMARY:San Gaudioso\, San Pirminio\, Santa Engracia\, San Ermengol
 DESCRIPTION:San Gaudioso: https://nuestrosantos.org/santo/gaudioso-de-tar
- azona.html\nSan Pirminio: https://nuestrosantos.org/santo/pirminio.html
+ azona.html\nSan Pirminio: https://nuestrosantos.org/santo/pirminio.html\n
+ Santa Engracia: https://nuestrosantos.org/santo/engracia-de-zaragoza.html
+ \nSan Ermengol: https://nuestrosantos.org/santo/ermengol-de-urgel.html
 URL:https://nuestrosantos.org/dia/11-03.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1958,6 +2116,18 @@ URL:https://nuestrosantos.org/dia/11-27.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:11-29.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20241129
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Saturnino
+DESCRIPTION:San Saturnino: https://nuestrosantos.org/santo/saturnino-de-p
+ amplona.html
+URL:https://nuestrosantos.org/dia/11-29.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:12-03.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241203
@@ -2028,6 +2198,17 @@ SUMMARY:San Juan de la Cruz
 DESCRIPTION:San Juan de la Cruz: https://nuestrosantos.org/santo/juan-de-
  la-cruz.html
 URL:https://nuestrosantos.org/dia/12-14.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:12-15.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20241215
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Úrbez
+DESCRIPTION:San Úrbez: https://nuestrosantos.org/santo/urbez.html
+URL:https://nuestrosantos.org/dia/12-15.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

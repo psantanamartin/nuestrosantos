@@ -1,0 +1,57 @@
+/* Buscador: palabras, filtros, orden y vista quedan en la dirección, para poder compartir una búsqueda. */
+Web.alCargar.push(() => {
+  const { $, $$, hacer } = Web;
+  if (!$('#buscador')) return;
+  const FILTROS = {
+    prov: (s, v) => s.p == v, siglo: (s, v) => s.s == v, orden: (s, v) => s.o?.includes(v), cond: (s, v) => s.c == v, sexo: (s, v) => s.x == v,
+    martir: (s, v) => s.k == v, culto: (s, v) => s.r == v, mes: (s, v) => s.f?.[0] == v, foto: (s, v) => !!s.i == (v == '1')
+  };
+  const claves = Object.keys(FILTROS), PASO = 60;
+  let todos = [], hallados = [], puestos = 0, vista = 'lista', elegido = false;
+
+  const pedido = Web.consulta();
+  $('#q').value = pedido.get('q') || '';
+  for (const c of claves) $('#' + c).value = pedido.get(c) || '';
+  if (/^[as]$/.test(pedido.get('por'))) { $('#por').value = pedido.get('por'); elegido = true }
+  if (pedido.get('vista') == 'galeria') vista = 'galeria';
+  if (claves.some(c => $('#' + c).value) || innerWidth > 1000) $('#filtros').open = true;
+
+  const marcar = (e, texto, p) => {
+    const n = Web.norma(texto), t = p.flatMap(x => { const i = n.indexOf(x); return i < 0 ? [] : [[i, i + x.length]] }).sort((a, b) => a[0] - b[0]);
+    if (n.length != texto.length || !t.length) return e.textContent = texto;
+    let y = 0; e.textContent = '';
+    for (const [a, b] of t) if (a >= y) { e.append(texto.slice(y, a), hacer('mark', { textContent: texto.slice(a, b) })); y = b }
+    e.append(texto.slice(y));
+  };
+  const mas = () => {
+    const p = Web.palabras($('#q').value);
+    $('#resultados').append(...hallados.slice(puestos, puestos + PASO).map(s => { const li = Web.fila(s); marcar($('b', li), s.t, p); return li }));
+    puestos = Math.min(puestos + PASO, hallados.length); $('#mas').hidden = puestos >= hallados.length;
+  };
+  const pintar = () => {
+    const p = Web.palabras($('#q').value), v = claves.map(c => [c, $('#' + c).value]).filter(x => x[1]), por = $('#por').value;
+    const dia = s => s.f ? s.f[0] * 31 + s.f[1] : 999, epoca = s => s.m ? s.m.padStart(4, '0') : String(s.s * 100 - 50).padStart(4, '0');
+    const clave = { f: (a, b) => dia(a) - dia(b), a: () => 0, s: (a, b) => epoca(a) < epoca(b) ? -1 : epoca(a) > epoca(b) ? 1 : 0 }[por];
+    hallados = todos.filter(s => Web.casa(s, p) && v.every(([c, x]) => FILTROS[c](s, x)));
+    hallados.sort((a, b) => (p.length && !elegido ? Web.parecido(a, p) - Web.parecido(b, p) : 0) || clave(a, b) || (a.n < b.n ? -1 : 1));
+    puestos = 0; $('#resultados').replaceChildren(); $('#resultados').className = 'lista' + (vista == 'galeria' ? ' galeria' : ''); mas();
+    $('#recuento').textContent = Web.plural(hallados.length) + (hallados.length < todos.length ? ` de ${todos.length}` : ''); $('#nada').hidden = hallados.length > 0;
+    $$('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista == vista)));
+    $('#activos').replaceChildren(...v.map(([c]) => { const s = $('#' + c), t = s.selectedOptions[0]?.textContent || s.value, b = hacer('button', { type: 'button', textContent: t + ' ×', ariaLabel: 'Quitar filtro ' + t }); b.onclick = () => { s.value = ''; pintar() }; return b }));
+    if (v.length > 1) { const b = hacer('button', { type: 'button', textContent: 'Quitar todos' }); b.onclick = () => { claves.forEach(c => { $('#' + c).value = '' }); pintar() }; $('#activos').append(b) }
+    const q = new URLSearchParams(v); if ($('#q').value.trim()) q.set('q', $('#q').value.trim()); if (elegido) q.set('por', por); if (vista == 'galeria') q.set('vista', vista);
+    Web.poner(q.toString());
+  };
+  Web.santos().then(d => {
+    todos = d; pintar();
+    let espera; $('#q').addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(pintar, 120) });
+    $('#buscador').addEventListener('submit', e => { e.preventDefault(); $('#q').blur() });
+    $('#filtros').addEventListener('change', pintar); $('#por').addEventListener('change', () => { elegido = true; pintar() }); $('#mas').addEventListener('click', mas);
+    $$('[data-vista]').forEach(b => b.addEventListener('click', () => { vista = b.dataset.vista; pintar() }));
+    // Al volver de una ficha, la lista reaparece por donde iba
+    const sitio = 'buscador:' + Web.consulta(); let antes = null;
+    try { antes = JSON.parse(sessionStorage.getItem(sitio)) } catch (e) { }
+    if (antes && performance.getEntriesByType('navigation')[0]?.type == 'back_forward') { while (puestos < antes[0] && puestos < hallados.length) mas(); scrollTo(0, antes[1]) }
+    addEventListener('pagehide', () => { try { sessionStorage.setItem('buscador:' + Web.consulta(), JSON.stringify([puestos, scrollY])) } catch (e) { } });
+  }).catch(() => { $('#recuento').textContent = 'No se han podido cargar los santos. Vuelve a abrir la página.' });
+});

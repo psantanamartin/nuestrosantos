@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de los santos · Nuestros Santos</title>
+<meta name="description" content="Mapa con los lugares donde nacieron, murieron y reposan los santos españoles.">
+<link rel="canonical" href="https://nuestrosantos.org/mapa.html">
+<meta property="og:site_name" content="Nuestros Santos"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
+<meta property="og:title" content="Mapa de los santos"><meta property="og:description" content="Mapa con los lugares donde nacieron, murieron y reposan los santos españoles."><meta property="og:url" content="https://nuestrosantos.org/mapa.html"><meta property="og:image" content="https://nuestrosantos.org/marca/compartir.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="tdm-reservation" content="1"><meta name="tdm-policy" content="https://nuestrosantos.org/aviso-legal.html">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/marca/icono-web.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/marca/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#a8482a">
+<link rel="preload" href="/fonts/gelasio.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=c02c12fe"><link rel="stylesheet" href="/css/estilo.css?v=36d77ddc">
+<script>try{const r=document.documentElement,t=localStorage.getItem('tema'),l=localStorage.getItem('letra');if(t)r.dataset.theme=t;if(l)r.dataset.letra=l}catch(e){}</script></head>
+<body class=""><a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera"><div class="ancho"><a class="marca" href="/"><img src="/marca/logo-horizontal-sobre-oscuro.svg" alt="Nuestros Santos, inicio" width="177" height="60"></a>
+<nav aria-label="Principal"><a href="/santos.html">Santos</a><a href="/calendario.html">Calendario</a><a href="/mapa.html" aria-current="page">Mapa</a><a href="/patronazgos.html">Patronos</a></nav><a class="lupa" href="/santos.html" aria-label="Buscar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a></div></header>
+<main id="contenido">
+<div class="ancho"><header class="titulo"><h1>Mapa</h1><p>Dónde nacieron, dónde murieron y dónde reposan. Toca un punto para ver quiénes.</p></header>
+<div class="barra-mapa"><div class="capas" role="group" aria-label="Capas"><button type="button" data-capa="nacimiento" aria-pressed="true">Nacimiento</button><button type="button" data-capa="muerte" aria-pressed="false">Muerte</button><button type="button" data-capa="sepulcro" aria-pressed="false">Sepulcro</button></div>
+<form id="ir-a"><input id="lugar" type="search" list="lugares" placeholder="Buscar un lugar" aria-label="Buscar un lugar en el mapa"><datalist id="lugares"></datalist></form><div class="vistas"><button type="button" data-vista-mapa="espana">España</button><button type="button" data-vista-mapa="mundo">Mundo</button></div></div>
+<div class="mapa" id="mapa-general"></div>
+<p class="nota">El tono de cada provincia indica cuántos santos nacieron en ella. Los puntos marcan el centro del municipio, no el sitio exacto. Límites provinciales del Instituto Geográfico Nacional; costas y fronteras de Natural Earth.</p></div>
+</main>
+<footer class="pie"><div class="ancho">
+<div class="pie-marca"><img src="/marca/logo-horizontal-sobre-oscuro.svg" alt="Nuestros Santos" width="230" height="78" loading="lazy"></div>
+<nav aria-label="Santos"><h2>Santos</h2><ul><li><a href="/santos.html">Buscador</a></li><li><a href="/provincias.html">Por provincia</a></li><li><a href="/pueblos.html">Por pueblo</a></li><li><a href="/ordenes.html">Por orden</a></li><li><a href="/siglos.html">Por siglo</a></li><li><a href="/santos.html" data-azar>Un santo al azar</a></li></ul></nav>
+<nav aria-label="Culto"><h2>Culto</h2><ul><li><a href="/calendario.html">Calendario</a></li><li><a href="/patronazgos.html">Patronazgos</a></li><li><a href="/sepulcros.html">Sepulcros y reliquias</a></li><li><a href="/canonizaciones.html">Canonizaciones</a></li><li><a href="/mapa.html">Mapa</a></li></ul></nav>
+<nav aria-label="La web"><h2>La web</h2><ul><li><a href="/mis-santos.html">Mis santos</a></li><li><a href="/fuentes.html">Fuentes y criterio</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></nav>
+</div><div class="ancho pie-final"><span>nuestrosantos.org</span><span class="ajustes"><button type="button" data-letra="-1" aria-label="Letra más pequeña">A−</button><button type="button" data-letra="1" aria-label="Letra más grande">A+</button><button type="button" id="tema">Modo oscuro</button></span></div></footer>
+<script src="/js/sitio.js?v=fca2c1b9" defer></script><script src="/vendor/leaflet/leaflet.js?v=35b48eb9" defer></script><script src="/js/mapas.js?v=f007513f" defer></script>
+</body></html>

@@ -42,3 +42,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://nuestrosantos.org/sitemap.xml

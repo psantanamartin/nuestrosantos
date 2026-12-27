@@ -40,6 +40,14 @@ Web.alCargar.push(() => {
     const otros = hallados.length ? [] : casan.length ? null : Web.parecidos(todos, $('#q').value);
     $('#parecidos').replaceChildren(...(otros ? otros.flatMap((s, i) => [i ? ', ' : '¿Buscabas a ', hacer('a', { href: Web.url(`/santo/${s.u}.html`), textContent: s.t })]).concat(otros.length ? '?' : []) : [`Con esos filtros no queda ninguno; sin ellos hay ${casan.length}.`]));
     $('#nada p:last-child').hidden = !otros;
+    // Si buscan a un santo que no está en la colección, se dice por qué
+    const buscado = $('#q').value, hueco = $('#ausentes'); hueco.replaceChildren();
+    if (p.length && !todos.some(s => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))))) Web.datos('ausentes.json').then(d => {
+      if ($('#q').value != buscado) return;
+      const son = d.filter(a => { const w = Web.norma(a.t + ' ' + (a.a || '')).split(/[^a-z0-9ñ]+/); return p.every(x => w.some(y => x.length > 3 ? y.startsWith(x) : y == x)) }).slice(0, 4);
+      hueco.replaceChildren(...son.flatMap((a, i) => [i ? hacer('br') : '', hacer('a', { href: Web.url(a.u), textContent: a.t }), ` no tiene ficha: ${a.m.replace(/\.$/, '')}.`]));
+      if (son.length) $('#parecidos').replaceChildren();
+    }).catch(() => { });
     $$('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista == vista)));
     $('#activos').replaceChildren(...v.map(([c]) => { const s = $('#' + c), t = s.selectedOptions[0]?.textContent || s.value, b = hacer('button', { type: 'button', textContent: t + ' ×', ariaLabel: 'Quitar filtro ' + t }); b.onclick = () => { s.value = ''; pintar() }; return b }));
     if (v.length > 1) { const b = hacer('button', { type: 'button', textContent: 'Quitar todos' }); b.onclick = () => { claves.forEach(c => { $('#' + c).value = '' }); pintar() }; $('#activos').append(b) }

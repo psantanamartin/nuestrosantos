@@ -19,16 +19,36 @@ window.Web = Object.assign({
   const datos = n => cache[n] ??= fetch(Web.url('/datos/' + n)).then(r => { if (!r.ok) throw Error(n); return r.json() }).catch(e => { delete cache[n]; throw e });
   const guion = u => cache[u] ??= new Promise((bien, mal) => document.head.append(hacer('script', { src: Web.url(u), onload: bien, onerror: mal })));
   const norma = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  // Iguala lo que suena igual: Jimena y Gimena, Vallester y Ballester
-  const sonido = t => norma(t).replace(/ll|y/g, 'i').replace(/h/g, '').replace(/v/g, 'b').replace(/j/g, 'g').replace(/z/g, 'c').replace(/qu|k/g, 'c').replace(/(.)\1/g, '$1');
-  const palabras = t => { const p = norma(t).split(/[^a-z0-9ñ]+/).filter(Boolean), u = p.filter(x => !/^(de|del|el|la|las|los|y|e|san|santa|santo)$/.test(x)); return u.length ? u : p };
+  // Iguala lo que suena igual: Jimena y Gimena, Vallester y Ballester, Ignacio e Ignasio, Javier y Xavier
+  const sonido = t => norma(t).replace(/ll|y/g, 'i').replace(/ch/g, '#').replace(/h/g, '').replace(/v/g, 'b').replace(/[jx]/g, 'g').replace(/c(?=[ei])|z/g, 's').replace(/qu|k/g, 'c').replace(/(.)\1/g, '$1');
+  const palabras = t => { const p = norma(t).split(/[^a-z0-9ñ]+/).filter(Boolean), u = p.filter(x => !/^(de|del|el|la|las|los|y|e|san|santa|santo|santos|santas|patron|patrona|patrono|patrones|patronos|fiesta)$/.test(x)); return u.length ? u : p };
   const dia = f => `${f[1]} de ${MESES[f[0] - 1]}`;
   const mini = (s, clase = 'mini') => s.i ? hacer('img', { className: clase, src: Web.url(s.i), alt: '', loading: 'lazy' }) : hacer('span', { className: clase + ' hueco' });
   const plural = n => `${n} ${n == 1 ? 'santo' : 'santos'}`;
   const santos = () => datos('indice.json').then(d => { for (const s of d) if (!s.z) { s.z = norma([s.t, s.l, s.p, (s.o || []).join(' '), s.e].join(' | ')); s.w = sonido(s.z); s.zt = norma(s.t) } return d });
-  const casa = (s, p) => p.every(x => s.z.includes(x) || (x.length > 3 && s.w.includes(sonido(x))));
-  const parecido = (s, p) => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))) ? 0 : p.every(x => s.zt.includes(x)) ? 1 : p.every(x => norma(s.l).includes(x)) ? 2 : 3;
-  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, dia, mini, plural, santos, casa, parecido, guardado, MESES });
+  // Nombres en otras lenguas y regiones, que en las fichas figuran por su nombre en castellano o por sus provincias
+  const OTROS = { lleida: 'lerida', girona: 'gerona', ourense: 'orense', bizkaia: 'vizcaya', gipuzkoa: 'guipuzcoa', araba: 'alava', nafarroa: 'navarra', iruna: 'pamplona', gasteiz: 'vitoria', donostia: 'san sebastian', alacant: 'alicante', castello: 'castellon', elx: 'elche', xativa: 'jativa', sagunt: 'sagunto', oviedo: 'asturias', santander: 'cantabria', vitoria: 'alava', pamplona: 'navarra', logrono: 'rioja', mallorca: 'baleares', menorca: 'baleares',
+    josep: 'jose', joan: 'juan', lluis: 'luis', pere: 'pedro', pau: 'pablo', miquel: 'miguel', francesc: 'francisco', antoni: 'antonio', vicent: 'vicente', ramon: 'raimundo', jaume: 'jaime', eularia: 'eulalia', beltran: 'bertran', borgia: 'borja', loiola: 'loyola',
+    galicia: 'coruna lugo orense pontevedra', cataluna: 'barcelona gerona lerida tarragona', catalunya: 'barcelona gerona lerida tarragona', aragon: 'huesca teruel zaragoza', euskadi: 'alava guipuzcoa vizcaya', vasco: 'alava guipuzcoa vizcaya', andalucia: 'almeria cadiz cordoba granada huelva jaen malaga sevilla', extremadura: 'badajoz caceres', canarias: 'palmas tenerife' };
+  const formas = x => [x, ...(OTROS[x] ? OTROS[x] == 'san sebastian' ? [OTROS[x]] : OTROS[x].split(' ') : [])];
+  const casa = (s, p) => p.every(x => formas(x).some(y => s.z.includes(y) || (y.length > 3 && s.w.includes(sonido(y)))));
+  // Sin plural ni género: labradores, franciscana. Solo se usa si la búsqueda tal cual no da nada
+  const raiz = x => { const r = x.length > 5 ? x.replace(/(?<=[rnldz])es$|s$/, '').replace(/[aeo]$/, '') : x; return r.length > 3 ? r : x };
+  const fechaDe = t => { const m = norma(t).match(/^\s*(\d{1,2})\s*(?:de\s+|\/|-|\s)\s*([a-z]+|\d{1,2})\s*$/); if (!m) return null; const mes = /\d/.test(m[2]) ? +m[2] : MESES.findIndex(x => x == m[2] || (m[2].length == 3 && x.startsWith(m[2]))) + 1; return mes > 0 && mes < 13 ? [mes, +m[1]] : null };
+  const hallar = (d, texto) => {
+    const f = fechaDe(texto); if (f) return d.filter(s => s.f && s.f[0] == f[0] && s.f[1] == f[1]);
+    const p = palabras(texto), r = d.filter(s => casa(s, p));
+    return r.length ? r : d.filter(s => casa(s, p.map(raiz)));
+  };
+  const distancia = (a, b) => { let f = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const g = [i]; for (let j = 1; j <= b.length; j++) g[j] = Math.min(g[j - 1] + 1, f[j] + 1, f[j - 1] + (a[i - 1] != b[j - 1])); f = g } return f[b.length] };
+  /* Nombres parecidos a lo escrito, para cuando no hay resultados */
+  const parecidos = (d, texto) => {
+    const p = palabras(texto).filter(x => x.length > 3).map(sonido); if (!p.length || fechaDe(texto)) return [];
+    return d.map(s => { const n = palabras(s.t).map(sonido); return [p.reduce((a, x) => a + Math.min(...n.map(y => distancia(x, y) / Math.max(x.length, y.length))), 0) / p.length, s] })
+      .filter(x => x[0] <= .34).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
+  };
+  const parecido = (s, p) => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))) ? 0 : p.every(x => s.zt.includes(x) || formas(x).some(y => sonido(s.t).includes(sonido(y)))) ? 1 : p.every(x => norma(s.l).includes(x)) ? 2 : 3;
+  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, dia, mini, plural, santos, hallar, parecidos, parecido, guardado, MESES });
 
   const mis = () => { try { return JSON.parse(guardado('mis-santos')) || [] } catch (e) { return [] } };
   const aviso = (boton, texto) => { const s = $('span', boton), t = s.textContent; s.textContent = texto; setTimeout(() => { s.textContent = t }, 2000) };
@@ -55,10 +75,11 @@ window.Web = Object.assign({
     const poner = async () => {
       const texto = campo.value, p = palabras(texto);
       if (p.join('').length < 2) return cerrar();
+      const sin = p.flatMap(x => formas(x).length == 2 ? [formas(x)[1]] : [x]);
       const [d, a] = await Promise.all([santos(), datos('atajos.json')]);
       if (campo.value != texto) return;
-      const suyos = d.filter(s => casa(s, p)).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
-      const sitios = a.filter(x => p.every(w => norma(x.n).includes(w))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
+      const suyos = hallar(d, texto).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
+      const sitios = a.filter(x => [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
       const filas = [...suyos.slice(0, 6).map(s => [`/santo/${s.u}.html`, s.t, [s.f && dia(s.f), s.l].filter(Boolean).join(' · '), mini(s)]),
         ...sitios.map(x => [x.u, x.n, `${x.t}${x.d && x.d != x.n ? ' de ' + x.d : ''}, ${plural(x.c)}`])];
       if (suyos.length > 6) filas.push(['/santos.html?q=' + encodeURIComponent(texto), `Ver los ${suyos.length} santos`, '']);
@@ -112,15 +133,19 @@ window.Web = Object.assign({
     else if (b = en('button[data-letra]')) {
       const n = Math.max(0, Math.min(2, (+document.documentElement.dataset.letra || 0) + +b.dataset.letra));
       if (n) document.documentElement.dataset.letra = n; else delete document.documentElement.dataset.letra;
-      guardado('letra', n || null);
+      guardado('letra', n || null); letra();
     } else if (en('#tema')) { const t = oscuro() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; guardado('tema', t); tema(); Web.repintarMapa?.() }
-    else if (en('#arriba')) scrollTo({ top: 0, behavior: 'smooth' });
+    else if (b = en('.letra')) {
+      const n = ((+document.documentElement.dataset.letra || 0) + 1) % 3;
+      if (n) document.documentElement.dataset.letra = n; else delete document.documentElement.dataset.letra;
+      guardado('letra', n || null); letra();
+    } else if (en('#arriba')) scrollTo({ top: 0, behavior: 'smooth' });
     else if (b = en('.lupa')) {
       e.preventDefault();
       const propio = $('main #q');
       if (propio) { propio.scrollIntoView({ block: 'center' }); return propio.focus({ preventScroll: true }) }
       if ($('#panel')) return $('#panel').remove();
-      const campo = hacer('input', { type: 'search', id: 'q-panel', name: 'q', autocomplete: 'off', ariaLabel: 'Buscar un santo, un pueblo o una orden', placeholder: 'Santo, pueblo, orden u oficio' });
+      const campo = hacer('input', { type: 'search', id: 'q-panel', name: 'q', autocomplete: 'off', ariaLabel: 'Buscar un santo, un pueblo o una orden', placeholder: 'Santo, pueblo u oficio' });
       const f = hacer('form', { className: 'ancho', action: Web.url('/santos.html') }, hacer('div', {}, campo, hacer('button', { className: 'boton', textContent: 'Buscar' })));
       f.setAttribute('role', 'search'); $('.cabecera').append(hacer('div', { id: 'panel' }, f)); sugerir(campo); campo.focus();
     }
@@ -131,30 +156,23 @@ window.Web = Object.assign({
     const a = e.key == 'ArrowLeft' ? $('.vecinos [rel=prev]') : e.key == 'ArrowRight' ? $('.vecinos [rel=next]') : null;
     if (a) a.click();
   });
-  /* Deslizar para pasar al santo anterior o siguiente: solo un gesto largo, rápido y horizontal, lejos del borde */
-  let toque = null;
-  addEventListener('touchstart', e => { const t = e.touches[0]; toque = e.touches.length == 1 && t.clientX > 40 && t.clientX < innerWidth - 40 && !e.target.closest?.('.mapa,.rostros,.indice,.subnav,.visor,input,select') ? [t.clientX, t.clientY, Date.now()] : null }, { passive: true });
-  addEventListener('touchend', e => {
-    if (!toque) return;
-    const t = e.changedTouches[0], x = t.clientX - toque[0], y = t.clientY - toque[1], ms = Date.now() - toque[2]; toque = null;
-    if (ms < 600 && Math.abs(x) > Math.max(140, innerWidth * .42) && Math.abs(y) < 40 && !String(getSelection())) $(`.vecinos [rel=${x > 0 ? 'prev' : 'next'}]`)?.click();
-  }, { passive: true });
   /* En el móvil la cabecera se esconde al bajar y vuelve al subir */
   let y0 = 0;
   addEventListener('scroll', () => {
     const y = scrollY, d = y - y0;
-    const b = $('#arriba'); if (b) b.hidden = y < 1200;
     if (Math.abs(d) < 10) return;
+    const b = $('#arriba'); if (b) b.hidden = y < 1200 || d > 0;  // solo al subir: al leer taparía el texto
     document.body.classList.toggle('escondida', d > 0 && y > 220 && innerWidth <= 760 && !$('#panel')); y0 = y;
   }, { passive: true });
 
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t == 'dark' : matchMedia('(prefers-color-scheme: dark)').matches };
   Web.oscuro = oscuro;
   const tema = () => { const b = $('#tema'); if (b) b.textContent = oscuro() ? 'Modo claro' : 'Modo oscuro' };
+  const letra = () => { const b = $('.letra'); if (b) b.textContent = document.documentElement.dataset.letra == 2 ? 'Letra normal' : 'Letra +' };
   const rotular = () => { const l = mis(); for (const b of $$('[data-guardar]')) { const si = l.includes(b.dataset.guardar); b.setAttribute('aria-pressed', String(si)); $('span', b).textContent = si ? 'Guardado' : 'Guardar' } };
 
   Web.alCargar.push(() => {
-    tema(); rotular();
+    tema(); letra(); rotular();
     if (!$('#arriba')) document.body.append(hacer('button', { type: 'button', id: 'arriba', textContent: '↑', ariaLabel: 'Volver arriba', hidden: true }));
     $$('input[data-sugerir]').forEach(sugerir);
     for (const im of $$('main img')) if (im.complete && !im.naturalWidth && im.currentSrc) falta(im);
@@ -163,7 +181,8 @@ window.Web = Object.assign({
     if (filtro) filtro.addEventListener('input', () => {
       const p = norma(filtro.value).split(/\s+/).filter(Boolean); let n = 0;
       for (const li of $$(filtro.dataset.filtra)) { li.hidden = !p.every(x => norma(li.textContent).includes(x)); n += !li.hidden }
-      for (const s of $$('.alfabeto')) s.hidden = !$('li:not([hidden])', s);
+      for (const s of $$('.alfabeto')) { s.hidden = !$('li:not([hidden])', s); if (s.tagName == 'DETAILS') s.open = p.length > 0 && !s.hidden }
+      const otros = $('#extranjero'); if (otros) otros.hidden = !$('details.alfabeto:not([hidden])');
       $('#sin-filtro').hidden = n > 0;
     });
     // Índice de la ficha: marca el apartado que se está leyendo

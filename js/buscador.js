@@ -32,10 +32,14 @@ Web.alCargar.push(() => {
     const p = Web.palabras($('#q').value), v = claves.map(c => [c, $('#' + c).value]).filter(x => x[1]), por = $('#por').value;
     const dia = s => s.f ? s.f[0] * 31 + s.f[1] : 999, epoca = s => s.m ? s.m.padStart(4, '0') : String(s.s * 100 - 50).padStart(4, '0');
     const clave = { f: (a, b) => dia(a) - dia(b), a: () => 0, s: (a, b) => epoca(a) < epoca(b) ? -1 : epoca(a) > epoca(b) ? 1 : 0 }[por];
-    hallados = todos.filter(s => Web.casa(s, p) && v.every(([c, x]) => FILTROS[c](s, x)));
+    const casan = $('#q').value.trim() ? Web.hallar(todos, $('#q').value) : todos;
+    hallados = casan.filter(s => v.every(([c, x]) => FILTROS[c](s, x)));
     hallados.sort((a, b) => (p.length && !elegido ? Web.parecido(a, p) - Web.parecido(b, p) : 0) || clave(a, b) || (a.n < b.n ? -1 : 1));
     puestos = 0; $('#resultados').replaceChildren(); $('#resultados').className = 'lista' + (vista == 'galeria' ? ' galeria' : ''); mas();
     $('#recuento').textContent = Web.plural(hallados.length) + (hallados.length < todos.length ? ` de ${todos.length}` : ''); $('#nada').hidden = hallados.length > 0;
+    const otros = hallados.length ? [] : casan.length ? null : Web.parecidos(todos, $('#q').value);
+    $('#parecidos').replaceChildren(...(otros ? otros.flatMap((s, i) => [i ? ', ' : '¿Buscabas a ', hacer('a', { href: Web.url(`/santo/${s.u}.html`), textContent: s.t })]).concat(otros.length ? '?' : []) : [`Con esos filtros no queda ninguno; sin ellos hay ${casan.length}.`]));
+    $('#nada p:last-child').hidden = !otros;
     $$('[data-vista]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vista == vista)));
     $('#activos').replaceChildren(...v.map(([c]) => { const s = $('#' + c), t = s.selectedOptions[0]?.textContent || s.value, b = hacer('button', { type: 'button', textContent: t + ' ×', ariaLabel: 'Quitar filtro ' + t }); b.onclick = () => { s.value = ''; pintar() }; return b }));
     if (v.length > 1) { const b = hacer('button', { type: 'button', textContent: 'Quitar todos' }); b.onclick = () => { claves.forEach(c => { $('#' + c).value = '' }); pintar() }; $('#activos').append(b) }

@@ -2,7 +2,14 @@
 {
   const COLOR = { nacimiento: ['#f4cf8b', '#f4cf8b'], muerte: ['#1f5f66', '#86cbd0'], sepulcro: ['#2f2622', '#f3ebe4'] }, NOMBRE = { nacimiento: 'Nacimiento', muerte: 'Muerte', sepulcro: 'Sepulcro' };
   const ESPANA = [[35.8, -9.6], [43.9, 4.5]];
-  const crear = e => { const m = L.map(e, { scrollWheelZoom: false, zoomSnap: .25, minZoom: 1, maxZoom: 11, worldCopyJump: true, attributionControl: false }); m.on('click', () => m.scrollWheelZoom.enable()); m.on('mouseout', () => m.scrollWheelZoom.disable()); L.control.attribution({ prefix: 'Leaflet' }).addAttribution('IGN, Natural Earth').addTo(m); return m };
+  const crear = e => { const m = L.map(e, { scrollWheelZoom: false, zoomSnap: .25, minZoom: 1, maxZoom: 11, worldCopyJump: true, attributionControl: false }); m.on('click', () => m.scrollWheelZoom.enable()); m.on('mouseout', () => m.scrollWheelZoom.disable());
+    // Con el dedo, la página se desliza y el mapa se mueve con dos: si no, atrapa a quien solo quiere bajar
+    if (matchMedia('(pointer: coarse)').matches) {
+      m.dragging.disable(); let reloj;
+      const nota = Web.hacer('div', { className: 'dos-dedos', textContent: 'Usa dos dedos para mover el mapa', hidden: true }); e.append(nota);
+      e.addEventListener('touchmove', t => { if (t.touches.length > 1) return nota.hidden = true; nota.hidden = false; clearTimeout(reloj); reloj = setTimeout(() => { nota.hidden = true }, 1200) }, { passive: true });
+    }
+    L.control.attribution({ prefix: 'Leaflet' }).addAttribution('IGN, Natural Earth').addTo(m); return m };
   const c = t => COLOR[t][+Web.oscuro()];
   async function fondo(m, tonos) {
     const [paises, provincias, cuenta] = await Promise.all([Web.datos('paises.json'), Web.datos('limites.json'), Web.datos('provincias.json')]);
@@ -50,16 +57,27 @@
       const pintar = () => {
         for (const t in COLOR) {
           capas[t]?.remove(); capas[t] = L.layerGroup();
-          for (const p of d.filter(x => x.tipo == t).sort((a, b) => b.s.length - a.s.length)) {
-            const caja = hacer('div', {}, hacer('b', { textContent: p.n }), hacer('div', { textContent: `${NOMBRE[t]}, ${Web.plural(p.s.length)}` }), hacer('ul', {}, ...p.s.map(([u, n]) => hacer('li', {}, hacer('a', { href: Web.url(`/santo/${u}.html`), textContent: n })))));
-            p.marca = punto([p.lat, p.lon], t, (5 + Math.sqrt(p.s.length) * 3) * (innerWidth < 700 ? .6 : 1)).bindPopup(caja).bindTooltip(`${p.n}: ${p.s.length}`).addTo(capas[t]);
+          const sitios = d.filter(x => x.tipo == t).sort((a, b) => b.s.length - a.s.length), lejos = innerWidth < 700 ? 26 : 20, juntos = [];
+          for (const p of sitios) {
+            p.xy = m.latLngToLayerPoint([p.lat, p.lon]);
+            p.caja = () => hacer('div', {}, hacer('b', { textContent: p.n }), hacer('div', { textContent: `${NOMBRE[t]}, ${Web.plural(p.s.length)}` }), hacer('ul', {}, ...p.s.map(([u, n]) => hacer('li', {}, hacer('a', { href: Web.url(`/santo/${u}.html`), textContent: n })))));
+            const g = m.getZoom() < 9.5 && juntos.find(g => g[0].xy.distanceTo(p.xy) < lejos);
+            if (g) g.push(p); else juntos.push([p]);
+          }
+          for (const g of juntos) {
+            const p = g[0], n = new Set(g.flatMap(x => x.s.map(y => y[0]))).size;
+            if (g.length == 1 && n == 1) { punto([p.lat, p.lon], t, 8).bindPopup(p.caja).bindTooltip(`${p.n}: 1`).addTo(capas[t]); continue }
+            const lado = 24 + Math.min(14, Math.sqrt(n) * 2), texto = g.length == 1 ? `${p.n}: ${Web.plural(n)}` : `${p.n} y ${g.length - 1} ${g.length == 2 ? 'lugar' : 'lugares'} más: ${Web.plural(n)}`;
+            const k = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: 'cuenta', html: n, iconSize: [lado, lado] }), alt: texto, title: texto, keyboard: true }).addTo(capas[t]);
+            k.on('add', () => { const x = k.getElement(); x.style.background = c(t); x.style.color = t == 'nacimiento' || Web.oscuro() ? '#2f2622' : '#fff'; x.setAttribute('aria-label', texto) });
+            if (g.length == 1) k.bindPopup(p.caja); else k.on('click', () => m.fitBounds(L.latLngBounds(g.map(x => [x.lat, x.lon])).pad(.25), { maxZoom: Math.max(m.getZoom() + 1.5, 9.5) }));
           }
           boton(t).style.boxShadow = `inset 0 -5px ${c(t)}`;
           if (boton(t).getAttribute('aria-pressed') == 'true') capas[t].addTo(m);
         }
       };
       for (const t in COLOR) { boton(t).setAttribute('aria-pressed', String(pedidas.includes(t))); boton(t).onclick = () => { const si = boton(t).getAttribute('aria-pressed') != 'true'; boton(t).setAttribute('aria-pressed', String(si)); if (si) capas[t].addTo(m); else capas[t].remove(); Web.poner('capas=' + Object.keys(COLOR).filter(x => boton(x).getAttribute('aria-pressed') == 'true').join(',')) } }
-      pintar();
+      pintar(); m.on('zoomend', pintar);
       Web.repintarMapa = async () => { if (!G.isConnected) return; capasFondo.forEach(x => x.remove()); capasFondo = await fondo(m, true); pintar() };
       $('#lugares').append(...[...new Set(d.map(p => p.n))].sort((a, b) => a.localeCompare(b, 'es')).map(n => hacer('option', { value: n })));
       const buscar = () => {
@@ -67,7 +85,7 @@
         const p = d.filter(x => Web.norma(x.n).startsWith(q)).sort((a, b) => (boton(b.tipo).getAttribute('aria-pressed') == 'true') - (boton(a.tipo).getAttribute('aria-pressed') == 'true'))[0];
         if (!p) return $('#lugar').setCustomValidity('No hay ningún santo en ese lugar'), $('#lugar').reportValidity();
         if (boton(p.tipo).getAttribute('aria-pressed') != 'true') boton(p.tipo).click();
-        m.setView([p.lat, p.lon], 8.5); p.marca.openPopup();
+        m.setView([p.lat, p.lon], 8.5); L.popup().setLatLng([p.lat, p.lon]).setContent(p.caja()).openOn(m);
       };
       $('#lugar').addEventListener('input', e => { e.target.setCustomValidity(''); if (d.some(p => p.n == e.target.value)) buscar() });
       $('#ir-a').addEventListener('submit', e => { e.preventDefault(); buscar() });

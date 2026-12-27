@@ -9,16 +9,16 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/marca/icono-web.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/marca/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#a8482a">
 <link rel="preload" href="/fonts/gelasio.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=c02c12fe"><link rel="stylesheet" href="/css/estilo.css?v=36d77ddc">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=c02c12fe"><link rel="stylesheet" href="/css/estilo.css?v=eb6d9de2">
 <script>try{const r=document.documentElement,t=localStorage.getItem('tema'),l=localStorage.getItem('letra');if(t)r.dataset.theme=t;if(l)r.dataset.letra=l}catch(e){}</script></head>
 <body class=""><a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera"><div class="ancho"><a class="marca" href="/"><img src="/marca/logo-horizontal-sobre-oscuro.svg" alt="Nuestros Santos, inicio" width="177" height="60"></a>
-<nav aria-label="Principal"><a href="/santos.html">Santos</a><a href="/calendario.html">Calendario</a><a href="/mapa.html" aria-current="page">Mapa</a><a href="/patronazgos.html">Patronos</a></nav><a class="lupa" href="/santos.html" aria-label="Buscar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a></div></header>
+<nav aria-label="Principal"><a href="/santos.html">Santos</a><a href="/calendario.html">Calendario</a><a href="/mapa.html" aria-current="page">Mapa</a><a href="/patronazgos.html">Patronos</a></nav><button type="button" class="letra">Letra +</button><a class="lupa" href="/santos.html" aria-label="Buscar"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a></div></header>
 <main id="contenido">
-<div class="ancho"><header class="titulo"><h1>Mapa</h1><p>Dónde nacieron, dónde murieron y dónde reposan. Toca un punto para ver quiénes.</p></header>
+<div class="ancho"><header class="titulo"><h1>Mapa</h1><p>Dónde nacieron, dónde murieron y dónde reposan. Toca un punto para ver quiénes; el número dice cuántos santos reúne.</p></header>
 <div class="barra-mapa"><div class="capas" role="group" aria-label="Capas"><button type="button" data-capa="nacimiento" aria-pressed="true">Nacimiento</button><button type="button" data-capa="muerte" aria-pressed="false">Muerte</button><button type="button" data-capa="sepulcro" aria-pressed="false">Sepulcro</button></div>
 <form id="ir-a"><input id="lugar" type="search" list="lugares" placeholder="Buscar un lugar" aria-label="Buscar un lugar en el mapa"><datalist id="lugares"></datalist></form><div class="vistas"><button type="button" data-vista-mapa="espana">España</button><button type="button" data-vista-mapa="mundo">Mundo</button></div></div>
-<div class="mapa" id="mapa-general"></div>
+<div class="mapa" id="mapa-general"></div><p class="nota solo-tactil">Mueve y amplía el mapa con dos dedos.</p>
 <p class="nota">El tono de cada provincia indica cuántos santos nacieron en ella. Los puntos marcan el centro del municipio, no el sitio exacto. Límites provinciales del Instituto Geográfico Nacional; costas y fronteras de Natural Earth.</p></div>
 </main>
 <footer class="pie"><div class="ancho">
@@ -27,5 +27,5 @@
 <nav aria-label="Culto"><h2>Culto</h2><ul><li><a href="/calendario.html">Calendario</a></li><li><a href="/patronazgos.html">Patronazgos</a></li><li><a href="/sepulcros.html">Sepulcros y reliquias</a></li><li><a href="/canonizaciones.html">Canonizaciones</a></li><li><a href="/mapa.html">Mapa</a></li></ul></nav>
 <nav aria-label="La web"><h2>La web</h2><ul><li><a href="/mis-santos.html">Mis santos</a></li><li><a href="/fuentes.html">Fuentes y criterio</a></li><li><a href="/aviso-legal.html">Aviso legal</a></li></ul></nav>
 </div><div class="ancho pie-final"><span>nuestrosantos.org</span><span class="ajustes"><button type="button" data-letra="-1" aria-label="Letra más pequeña">A−</button><button type="button" data-letra="1" aria-label="Letra más grande">A+</button><button type="button" id="tema">Modo oscuro</button></span></div></footer>
-<script src="/js/sitio.js?v=fca2c1b9" defer></script><script src="/vendor/leaflet/leaflet.js?v=35b48eb9" defer></script><script src="/js/mapas.js?v=f007513f" defer></script>
+<script src="/js/sitio.js?v=744c2adb" defer></script><script src="/vendor/leaflet/leaflet.js?v=35b48eb9" defer></script><script src="/js/mapas.js?v=21e94d5b" defer></script>
 </body></html>

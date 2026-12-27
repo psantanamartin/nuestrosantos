@@ -973,10 +973,9 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240611
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Juan de Sahagún\, Santa María Rosa Molas
-DESCRIPTION:San Juan de Sahagún: https://nuestrosantos.org/santo/juan-de
- -sahagun.html\nSanta María Rosa Molas: https://nuestrosantos.org/santo/m
- aria-rosa-molas.html
+SUMMARY:Santa María Rosa Molas
+DESCRIPTION:Santa María Rosa Molas: https://nuestrosantos.org/santo/mari
+ a-rosa-molas.html
 URL:https://nuestrosantos.org/dia/06-11.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -986,9 +985,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240612
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Vítor de Gauna
-DESCRIPTION:San Vítor de Gauna: https://nuestrosantos.org/santo/vitor-de
- -gauna.html
+SUMMARY:San Juan de Sahagún\, San Vítor de Gauna
+DESCRIPTION:San Juan de Sahagún: https://nuestrosantos.org/santo/juan-de
+ -sahagun.html\nSan Vítor de Gauna: https://nuestrosantos.org/santo/vitor
+ -de-gauna.html
 URL:https://nuestrosantos.org/dia/06-12.html
 TRANSP:TRANSPARENT
 END:VEVENT

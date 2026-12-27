@@ -338,5 +338,16 @@
 {"t":"Orden","n":"Misioneras Cruzadas de la Iglesia","c":1,"u":"/orden/misioneras-cruzadas-de-la-iglesia.html"},
 {"t":"Orden","n":"Hermanas del Sagrado Corazón de Jesús y de los Santos Ángeles","c":1,"u":"/orden/hermanas-del-sagrado-corazon-de-jesus-y-de-los-santos-angeles.html"},
 {"t":"Orden","n":"Opus Dei","c":1,"u":"/orden/opus-dei.html"},
-{"t":"Orden","n":"Orden de la Inmaculada Concepción (concepcionistas)","c":1,"u":"/orden/orden-de-la-inmaculada-concepcion-concepcionistas.html"}
+{"t":"Orden","n":"Orden de la Inmaculada Concepción (concepcionistas)","c":1,"u":"/orden/orden-de-la-inmaculada-concepcion-concepcionistas.html"},
+{"t":"Estado de vida","n":"Casados y padres de familia","c":15,"u":"/estado/casados.html"},
+{"t":"Estado de vida","n":"Vírgenes","c":11,"u":"/estado/virgenes.html"},
+{"t":"Estado de vida","n":"Niños y jóvenes","c":11,"u":"/estado/jovenes.html"},
+{"t":"Estado de vida","n":"Soldados","c":8,"u":"/estado/soldados.html"},
+{"t":"Estado de vida","n":"Otros laicos","c":33,"u":"/estado/otros-laicos.html"},
+{"t":"Estado de vida","n":"Obispos","c":53,"u":"/estado/obispos.html"},
+{"t":"Estado de vida","n":"Sacerdotes diocesanos","c":5,"u":"/estado/sacerdotes-diocesanos.html"},
+{"t":"Estado de vida","n":"Otros presbíteros","c":10,"u":"/estado/presbiteros.html"},
+{"t":"Estado de vida","n":"Diáconos","c":5,"u":"/estado/diaconos.html"},
+{"t":"Estado de vida","n":"Monjes y monjas","c":34,"u":"/estado/monjes.html"},
+{"t":"Estado de vida","n":"Ermitaños","c":18,"u":"/estado/ermitanos.html"}
 ]

@@ -3,7 +3,7 @@ Web.alCargar.push(() => {
   const { $, $$, hacer } = Web;
   if (!$('#buscador')) return;
   const FILTROS = {
-    prov: (s, v) => s.p == v, siglo: (s, v) => s.s == v, orden: (s, v) => s.o?.includes(v), cond: (s, v) => s.c == v, sexo: (s, v) => s.x == v,
+    prov: (s, v) => s.p == v, siglo: (s, v) => s.s == v, orden: (s, v) => s.o?.includes(v), estado: (s, v) => s.c?.includes(v), sexo: (s, v) => s.x == v,
     martir: (s, v) => s.k == v, culto: (s, v) => s.r == v, mes: (s, v) => s.f?.[0] == v, foto: (s, v) => !!s.i == (v == '1')
   };
   const claves = Object.keys(FILTROS), PASO = 60;

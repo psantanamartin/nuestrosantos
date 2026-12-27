@@ -37,10 +37,28 @@
         const g = [...sitios.values()].map(s => s.g);
         if (g.length > 1) m.fitBounds(g, { padding: [56, 56], maxZoom: 8 }); else m.setView(g[0], 7);
         await fondo(m).catch(() => { });
+        const rotulos = [];
         for (const s of sitios.values()) {
           const caja = hacer('div', {}, ...s.x.map(([t, l]) => hacer('div', { textContent: `${NOMBRE[t]}: ${l}` })));
-          punto(s.g, s.x[0][0], 9).addTo(m).bindPopup(caja).bindTooltip(s.x.map(x => NOMBRE[x[0]]).filter((x, i, l) => l.indexOf(x) == i).join(', '), { permanent: sitios.size < 5, direction: 'top', offset: [0, -8] });
+          const p = punto(s.g, s.x[0][0], 9).addTo(m).bindPopup(caja).bindTooltip(s.x.map(x => NOMBRE[x[0]]).filter((x, i, l) => l.indexOf(x) == i).join(', '), { permanent: sitios.size < 5, direction: 'top', offset: [0, -8] });
+          if (sitios.size < 5) rotulos.push(p.getTooltip());
         }
+        // Cada rótulo va encima, debajo o a un lado del punto: gana la combinación en que ninguno se sale, tapa a otro ni tapa un punto
+        const LADOS = { top: [0, -8], bottom: [0, 8], left: [-8, 0], right: [8, 0] };
+        const colocar = () => {
+          if (!e.isConnected || !rotulos.length) return;
+          const caja = e.getBoundingClientRect(), poner = (r, lado) => { Object.assign(r.options, { direction: lado, offset: L.point(LADOS[lado]) }); r.update() };
+          const pisa = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+          const puntos = g.map(x => { const q = m.latLngToContainerPoint(x); return { left: caja.left + q.x - 9, right: caja.left + q.x + 9, top: caja.top + q.y - 9, bottom: caja.top + q.y + 9 } });
+          const sitio = rotulos.map((r, i) => Object.keys(LADOS).map((lado, n) => {
+            poner(r, lado); const t = r.getElement().getBoundingClientRect();
+            const fuera = t.width * t.height - pisa(t, { left: caja.left + 2, right: caja.right - 2, top: caja.top + 2, bottom: caja.bottom - 2 });
+            return { lado, t, coste: n + fuera * 3 + puntos.reduce((s, q, k) => s + (k == i ? 0 : pisa(t, q) * 2), 0) };
+          }));
+          const mejor = sitio.reduce((lista, lados) => lista.flatMap(([c, l]) => lados.map(x => [c + x.coste + l.reduce((s, y) => s + pisa(x.t, y.t), 0), [...l, x]])), [[0, []]]).sort((a, b) => a[0] - b[0])[0][1];
+          rotulos.forEach((r, i) => poner(r, mejor[i].lado));
+        };
+        colocar(); m.on('zoomend', colocar); document.fonts?.ready.then(colocar); Web.recolocarMapa = () => { if (e.isConnected) { m.invalidateSize(); colocar() } };
       };
       // Se dibuja cuando se acerca a la pantalla: los datos del fondo pesan
       new IntersectionObserver((l, v) => { if (l.some(x => x.isIntersecting)) { v.disconnect(); poner() } }, { rootMargin: '400px' }).observe(e);

@@ -168,7 +168,7 @@ window.Web = Object.assign({
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t == 'dark' : matchMedia('(prefers-color-scheme: dark)').matches };
   Web.oscuro = oscuro;
   const tema = () => { const b = $('#tema'); if (b) b.textContent = oscuro() ? 'Modo claro' : 'Modo oscuro' };
-  const letra = () => { const b = $('.letra'); if (b) b.textContent = document.documentElement.dataset.letra == 2 ? 'Letra normal' : 'Letra +' };
+  const letra = () => { const b = $('.letra'); if (b) b.textContent = document.documentElement.dataset.letra == 2 ? 'Letra normal' : 'Letra +'; Web.recolocarMapa?.() };
   const rotular = () => { const l = mis(); for (const b of $$('[data-guardar]')) { const si = l.includes(b.dataset.guardar); b.setAttribute('aria-pressed', String(si)); $('span', b).textContent = si ? 'Guardado' : 'Guardar' } };
 
   Web.alCargar.push(() => {
@@ -197,6 +197,14 @@ window.Web = Object.assign({
     // Calendario: hoy
     const h = new Date, hoy = [h.getMonth() + 1, h.getDate()], celda = $(`[data-dia="${hoy.join('-')}"]`);
     if (celda) { celda.classList.add('hoy-dia'); celda.setAttribute('aria-current', 'date'); $('[data-hoy]')?.addEventListener('click', e => { e.preventDefault(); celda.scrollIntoView({ block: 'center', behavior: 'smooth' }) }) }
+    // Añadir el calendario: Android no entiende webcal, y la aplicación de Google solo admite suscribirse desde un ordenador
+    const cal = $('#al-calendario');
+    if (cal) {
+      const modo = /Android/.test(navigator.userAgent) ? 'android' : /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'apple' : 'google';
+      if (modo == 'android') { cal.href = Web.url('/santoral.ics'); cal.download = 'santoral.ics' }
+      if (modo == 'google') { cal.href = cal.dataset.google; cal.textContent = 'Añadir a Google Calendar' }
+      for (const n of $$('[data-calendario]')) n.hidden = n.dataset.calendario != modo;
+    }
     if ($('#proximos')) portada(hoy);
     if ($('#mis')) santos().then(d => {
       const l = mis(), s = l.map(u => d.find(x => x.u == u)).filter(Boolean);

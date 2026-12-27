@@ -2097,9 +2097,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241125
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San García de Arlanza
+SUMMARY:San García de Arlanza\, San Gonzalo de Mondoñedo
 DESCRIPTION:San García de Arlanza: https://nuestrosantos.org/santo/garci
- a-de-arlanza.html
+ a-de-arlanza.html\nSan Gonzalo de Mondoñedo: https://nuestrosantos.org/s
+ anto/gonzalo-de-mondonedo.html
 URL:https://nuestrosantos.org/dia/11-25.html
 TRANSP:TRANSPARENT
 END:VEVENT

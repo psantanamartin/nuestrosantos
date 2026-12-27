@@ -384,5 +384,6 @@
 {"tipo":"sepulcro","n":"Candeleda (Ávila)","lat":40.1559,"lon":-5.2436,"s":[["bernardo-de-candeleda","San Bernardo de Candeleda"]]},
 {"tipo":"nacimiento","n":"Calaf (Barcelona)","lat":41.7326,"lon":1.5135,"s":[["calamanda","Santa Calamanda"]]},
 {"tipo":"sepulcro","n":"Calaf (Barcelona)","lat":41.7326,"lon":1.5135,"s":[["calamanda","Santa Calamanda"]]},
-{"tipo":"nacimiento","n":"Isla de Saltés (Huelva)","lat":37.2003,"lon":-6.9553,"s":[["dunala","San Dúnala"]]}
+{"tipo":"nacimiento","n":"Isla de Saltés (Huelva)","lat":37.2003,"lon":-6.9553,"s":[["dunala","San Dúnala"]]},
+{"tipo":"sepulcro","n":"Foz (Lugo)","lat":43.569,"lon":-7.256,"s":[["gonzalo-de-mondonedo","San Gonzalo de Mondoñedo"]]}
 ]

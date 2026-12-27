@@ -21,34 +21,64 @@ window.Web = Object.assign({
   const norma = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   // Iguala lo que suena igual: Jimena y Gimena, Vallester y Ballester, Ignacio e Ignasio, Javier y Xavier
   const sonido = t => norma(t).replace(/ll|y/g, 'i').replace(/ch/g, '#').replace(/h/g, '').replace(/v/g, 'b').replace(/[jx]/g, 'g').replace(/c(?=[ei])|z/g, 's').replace(/qu|k/g, 'c').replace(/(.)\1/g, '$1');
-  const palabras = t => { const p = norma(t).split(/[^a-z0-9ñ]+/).filter(Boolean), u = p.filter(x => !/^(de|del|el|la|las|los|y|e|san|santa|santo|santos|santas|patron|patrona|patrono|patrones|patronos|fiesta)$/.test(x)); return u.length ? u : p };
+  const palabras = t => { const p = norma(t).split(/[^a-z0-9ñ]+/).filter(Boolean), u = p.filter(x => !/^(de|del|el|la|las|los|y|e|san|santa|santo|sto|sta|santos|santas|patron|patrona|patrono|patrones|patronos|fiesta)$/.test(x)); return u.length ? u : p };
   const dia = f => `${f[1]} de ${MESES[f[0] - 1]}`;
   const mini = (s, clase = 'mini') => s.i ? hacer('img', { className: clase, src: Web.url(s.i), alt: '', loading: 'lazy' }) : hacer('span', { className: clase + ' hueco' });
   const plural = n => `${n} ${n == 1 ? 'santo' : 'santos'}`;
-  const santos = () => datos('indice.json').then(d => { for (const s of d) if (!s.z) { s.z = norma([s.t, s.l, s.p, (s.o || []).join(' '), s.e].join(' | ')); s.w = sonido(s.z); s.zt = norma(s.t) } return d });
+  const santos = () => datos('indice.json').then(d => { for (const s of d) if (!s.z) { s.z = norma([s.t, s.l, s.p, (s.o || []).join(' '), s.e].join(' | ')).replace(/[^a-z0-9ñ]+/g, ' '); s.z = ' ' + s.z; s.w = sonido(s.z); s.zt = norma(s.t) } return d });
   // Nombres en otras lenguas y regiones, que en las fichas figuran por su nombre en castellano o por sus provincias
   const OTROS = { lleida: 'lerida', girona: 'gerona', ourense: 'orense', bizkaia: 'vizcaya', gipuzkoa: 'guipuzcoa', araba: 'alava', nafarroa: 'navarra', iruna: 'pamplona', gasteiz: 'vitoria', donostia: 'san sebastian', alacant: 'alicante', castello: 'castellon', elx: 'elche', xativa: 'jativa', sagunt: 'sagunto', oviedo: 'asturias', santander: 'cantabria', vitoria: 'alava', pamplona: 'navarra', logrono: 'rioja', mallorca: 'baleares', menorca: 'baleares',
     josep: 'jose', joan: 'juan', lluis: 'luis', pere: 'pedro', pau: 'pablo', miquel: 'miguel', francesc: 'francisco', antoni: 'antonio', vicent: 'vicente', ramon: 'raimundo', jaume: 'jaime', eularia: 'eulalia', beltran: 'bertran', borgia: 'borja', loiola: 'loyola',
     galicia: 'coruna lugo orense pontevedra', cataluna: 'barcelona gerona lerida tarragona', catalunya: 'barcelona gerona lerida tarragona', aragon: 'huesca teruel zaragoza', euskadi: 'alava guipuzcoa vizcaya', vasco: 'alava guipuzcoa vizcaya', andalucia: 'almeria cadiz cordoba granada huelva jaen malaga sevilla', extremadura: 'badajoz caceres', canarias: 'palmas tenerife' };
   const formas = x => [x, ...(OTROS[x] ? OTROS[x] == 'san sebastian' ? [OTROS[x]] : OTROS[x].split(' ') : [])];
-  const casa = (s, p) => p.every(x => formas(x).some(y => s.z.includes(y) || (y.length > 3 && s.w.includes(sonido(y)))));
+  // Desde el comienzo de la palabra («rita» no es Margarita); por dentro, solo si lo escrito es largo
+  const casa = (s, p) => p.every(x => formas(x).some(y => { const b = y.length > 4 ? '' : ' '; return s.z.includes(b + y) || (y.length > 3 && s.w.includes(b + sonido(y))) }));
   // Sin plural ni género: labradores, franciscana. Solo se usa si la búsqueda tal cual no da nada
   const raiz = x => { const r = x.length > 5 ? x.replace(/(?<=[rnldz])es$|s$/, '').replace(/[aeo]$/, '') : x; return r.length > 3 ? r : x };
   const fechaDe = t => { const m = norma(t).match(/^\s*(\d{1,2})\s*(?:de\s+|\/|-|\s)\s*([a-z]+|\d{1,2})\s*$/); if (!m) return null; const mes = /\d/.test(m[2]) ? +m[2] : MESES.findIndex(x => x == m[2] || (m[2].length == 3 && x.startsWith(m[2]))) + 1; return mes > 0 && mes < 13 ? [mes, +m[1]] : null };
+  // Lo que sobra cuando se pregunta con una frase: «cuándo es san Isidro», «nacidos en Ávila»
+  const RELLENO = /^(a|al|en|mi|tu|su|sus|un|una|que|quien|quienes|cual|cuales|cuando|donde|como|es|era|fue|son|se|hay|con|por|para|dia|fecha|cae|celebra|celebran|fiestas|nacio|nacieron|nacido|nacida|nacidos|nacidas|pueblo|ciudad|provincia|vida|historia|biografia|padre|madre|sor|fray|hermano|hermana|don)$/;
+  const jugo = t => palabras(t).filter(x => !RELLENO.test(x) && !/^(de|del|el|la|las|los|y|e|san|santa|santo|santos|santas|sto|sta|patron|patrona|patrono|patrones|patronos|fiesta)$/.test(x));
+  const claves = t => { const p = jugo(t); return p.length ? p : palabras(t) };
+  const preguntar = (d, texto) => {
+    let t = norma(texto), cumple = null;
+    const quitar = (re, f) => { const m = t.match(re), g = m && f(m); if (g) { t = t.replace(m[0], ' '); cumple = g } };
+    const enDia = (mes, n) => s => s.f && s.f[0] == mes && (!n || s.f[1] == n), hoy = new Date();
+    quitar(/\bhoy\b/, () => enDia(hoy.getMonth() + 1, hoy.getDate()));
+    quitar(/\bguerra civil( espanola)?\b/, () => s => s.k && s.m >= '1936' && s.m < '1940');
+    quitar(new RegExp(`\\b(?:(\\d{1,2}) (?:de )?)?(${MESES.join('|')})\\b`), m => enDia(MESES.indexOf(m[2]) + 1, +m[1]));
+    const p = jugo(t), r = cumple ? d.filter(cumple) : d;
+    if (!p.length) return cumple ? r : [];
+    for (const l of [r, d]) for (const q of [p, p.map(raiz)]) { const h = l.filter(s => casa(s, q)); if (h.length) return h }
+    return [];
+  };
   const hallar = (d, texto) => {
     const f = fechaDe(texto); if (f) return d.filter(s => s.f && s.f[0] == f[0] && s.f[1] == f[1]);
-    const p = palabras(texto), r = d.filter(s => casa(s, p));
-    return r.length ? r : d.filter(s => casa(s, p.map(raiz)));
+    const sg = norma(texto).match(/\bsiglo ([ivx]+|\d{1,2})\b/);
+    if (sg) {
+      const V = { i: 1, v: 5, x: 10 }, n = +sg[1] || [...sg[1]].reduce((a, x, i, l) => a + (V[l[i + 1]] > V[x] ? -V[x] : V[x]), 0), p = jugo(norma(texto).replace(sg[0], ' '));
+      return d.filter(s => s.s == n && (casa(s, p) || casa(s, p.map(raiz))));
+    }
+    const p = claves(texto);
+    for (const q of [p, p.map(raiz)]) { const r = d.filter(s => casa(s, q)); if (r.length) return r }
+    return preguntar(d, texto);
   };
   const distancia = (a, b) => { let f = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const g = [i]; for (let j = 1; j <= b.length; j++) g[j] = Math.min(g[j - 1] + 1, f[j] + 1, f[j - 1] + (a[i - 1] != b[j - 1])); f = g } return f[b.length] };
   /* Nombres parecidos a lo escrito, para cuando no hay resultados */
   const parecidos = (d, texto) => {
-    const p = palabras(texto).filter(x => x.length > 3).map(sonido); if (!p.length || fechaDe(texto)) return [];
-    return d.map(s => { const n = palabras(s.t).map(sonido); return [p.reduce((a, x) => a + Math.min(...n.map(y => distancia(x, y) / Math.max(x.length, y.length))), 0) / p.length, s] })
+    const p = jugo(texto).filter(x => x.length > 3).map(sonido); if (!p.length || fechaDe(texto)) return [];
+    // Con acertar una palabra del nombre basta para proponerlo: «Escrivá de Balaguer»
+    return d.map(s => { const n = palabras(s.t).map(sonido); return [p.length > 1 && p.some(x => n.includes(x)) ? .3 : p.reduce((a, x) => a + Math.min(...n.map(y => distancia(x, y) / Math.max(x.length, y.length))), 0) / p.length, s] })
       .filter(x => x[0] <= .34).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]);
   };
-  const parecido = (s, p) => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))) ? 0 : p.every(x => s.zt.includes(x) || formas(x).some(y => sonido(s.t).includes(sonido(y)))) ? 1 : p.every(x => norma(s.l).includes(x)) ? 2 : 3;
-  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, dia, mini, plural, santos, hallar, parecidos, parecido, guardado, MESES });
+  /* Pueblos y provincias que se escriben casi igual, para una letra de más o de menos */
+  const lugares = (a, texto) => {
+    const p = jugo(texto).map(sonido).join(''); if (p.length < 4) return [];
+    return a.map(x => { const n = palabras(x.n).map(sonido).join(''); return [distancia(p, n) / Math.max(p.length, n.length), x] })
+      .sort((x, y) => x[0] - y[0] || y[1].c - x[1].c).filter((x, i, l) => x[0] <= .26 && x[0] < l[0][0] + .08 && l.findIndex(y => y[1].n == x[1].n) == i).slice(0, 3).map(x => x[1]);
+  };
+  const parecido = (s, p) => p.every(x => s.zt.split(' ').includes(x)) ? 0 : p.every(x => s.zt.split(' ').some(t => t.startsWith(x))) ? .5 : p.every(x => s.zt.includes(x) || formas(x).some(y => sonido(s.t).includes(sonido(y)))) ? 1 : p.every(x => norma(s.l).includes(x)) ? 2 : 3;
+  Object.assign(Web, { $, $$, hacer, datos, guion, norma, palabras, claves, dia, mini, plural, santos, hallar, parecidos, lugares, parecido, guardado, MESES });
 
   const mis = () => { try { return JSON.parse(guardado('mis-santos')) || [] } catch (e) { return [] } };
   const aviso = (boton, texto) => { const s = $('span', boton), t = s.textContent; s.textContent = texto; setTimeout(() => { s.textContent = t }, 2000) };
@@ -73,13 +103,14 @@ window.Web = Object.assign({
     campo.parentNode.append(caja);
     const cerrar = () => { caja.hidden = true; activa = -1; campo.setAttribute('aria-expanded', 'false'); campo.removeAttribute('aria-activedescendant') };
     const poner = async () => {
-      const texto = campo.value, p = palabras(texto);
+      const texto = campo.value, p = claves(texto);
       if (p.join('').length < 2) return cerrar();
       const sin = p.flatMap(x => formas(x).length == 2 ? [formas(x)[1]] : [x]);
       const [d, a] = await Promise.all([santos(), datos('atajos.json')]);
       if (campo.value != texto) return;
-      const suyos = hallar(d, texto).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
-      const sitios = a.filter(x => [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
+      let suyos = hallar(d, texto).sort((x, y) => parecido(x, p) - parecido(y, p) || (x.n < y.n ? -1 : 1));
+      let sitios = a.filter(x => [p, sin].some(l => l.every(w => norma(x.n).includes(w)))).sort((x, y) => norma(y.n).startsWith(p[0]) - norma(x.n).startsWith(p[0]) || y.c - x.c).slice(0, 3);
+      if (!suyos.length && !sitios.length) { sitios = lugares(a, texto); suyos = parecidos(d, texto) }
       const filas = [...suyos.slice(0, 6).map(s => [`/santo/${s.u}.html`, s.t, [s.v && 'Vinculado a España', s.f && dia(s.f), s.l].filter(Boolean).join(' · '), mini(s)]),
         ...sitios.map(x => [x.u, x.n, `${x.t}${x.d && x.d != x.n ? ' de ' + x.d : ''}, ${plural(x.c)}`])];
       if (suyos.length > 6) filas.push(['/santos.html?q=' + encodeURIComponent(texto), `Ver los ${suyos.length} santos`, '']);

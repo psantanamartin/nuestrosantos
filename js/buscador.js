@@ -25,12 +25,12 @@ Web.alCargar.push(() => {
     e.append(texto.slice(y));
   };
   const mas = () => {
-    const p = Web.palabras($('#q').value);
+    const p = Web.claves($('#q').value);
     $('#resultados').append(...hallados.slice(puestos, puestos + PASO).map(s => { const li = Web.fila(s); marcar($('b', li), s.t, p); return li }));
     puestos = Math.min(puestos + PASO, hallados.length); $('#mas').hidden = puestos >= hallados.length;
   };
   const pintar = () => {
-    const p = Web.palabras($('#q').value), v = claves.map(c => [c, $('#' + c).value]).filter(x => x[1]), por = $('#por').value;
+    const p = Web.claves($('#q').value), v = claves.map(c => [c, $('#' + c).value]).filter(x => x[1]), por = $('#por').value;
     const dia = s => s.f ? s.f[0] * 31 + s.f[1] : 999, epoca = s => s.m ? s.m.padStart(4, '0') : String(s.s * 100 - 50).padStart(4, '0');
     const clave = { f: (a, b) => dia(a) - dia(b), a: () => 0, s: (a, b) => epoca(a) < epoca(b) ? -1 : epoca(a) > epoca(b) ? 1 : 0 }[por];
     const casan = $('#q').value.trim() ? Web.hallar(todos, $('#q').value) : todos;
@@ -40,11 +40,15 @@ Web.alCargar.push(() => {
     hallados.sort((a, b) => (p.length && !elegido ? Web.parecido(a, p) - Web.parecido(b, p) : 0) || clave(a, b) || (a.n < b.n ? -1 : 1));
     puestos = 0; $('#resultados').replaceChildren(); $('#resultados').className = 'lista' + (vista == 'galeria' ? ' galeria' : ''); mas();
     $('#recuento').textContent = Web.plural(hallados.length) + (hallados.length < base.length ? ` de ${base.length}` : ''); $('#nada').hidden = hallados.length > 0;
-    const otros = hallados.length ? [] : casan.length ? null : Web.parecidos(todos, $('#q').value);
+    const buscado = $('#q').value, otros = hallados.length ? [] : casan.length ? null : Web.parecidos(todos, $('#q').value);
     $('#parecidos').replaceChildren(...(otros ? otros.flatMap((s, i) => [i ? ', ' : '¿Buscabas a ', hacer('a', { href: Web.url(`/santo/${s.u}.html`), textContent: s.t })]).concat(otros.length ? '?' : []) : [`Con esos filtros no queda ninguno; sin ellos hay ${casan.length}.`]));
+    if (otros) Web.datos('atajos.json').then(a => {
+      const l = $('#q').value == buscado ? Web.lugares(a, buscado) : [];
+      if (l.length) $('#parecidos').prepend('¿Buscabas ', ...l.flatMap((x, i) => [i ? ', ' : '', hacer('a', { href: Web.url(x.u), textContent: x.n })]), '? ');
+    }).catch(() => { });
     $('#nada p:last-child').hidden = !otros;
     // Si buscan a un santo que no está en la colección, se dice por qué
-    const buscado = $('#q').value, hueco = $('#ausentes'); hueco.replaceChildren();
+    const hueco = $('#ausentes'); hueco.replaceChildren();
     if (p.length && !todos.some(s => p.every(x => s.zt.split(' ').some(t => t.startsWith(x))))) Web.datos('ausentes.json').then(d => {
       if ($('#q').value != buscado) return;
       const son = d.filter(a => { const w = Web.norma(a.t + ' ' + (a.a || '')).split(/[^a-z0-9ñ]+/); return p.every(x => w.some(y => x.length > 3 ? y.startsWith(x) : y == x)) }).slice(0, 4);

@@ -121,3 +121,8 @@ ul,ol{padding-left:1.2em}li{margin:.25em 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.cabecera,.pie,.acciones,.indice,.vecinos,#arriba,.mapa,.subnav{display:none!important}body{font-size:11pt;color:#000;background:#fff}.lectura{display:block}a{color:#000;text-decoration:none}.menuda a::after{content:' <' attr(href) '>';font-size:8pt;overflow-wrap:anywhere}h2{break-after:avoid}}
+/* Aportar o corregir datos */
+.aportar{border-top:1px solid var(--linea);margin-top:32px;padding-top:16px}
+.formulario{max-width:680px}.formulario label{display:block;margin:20px 0 6px}.formulario .nota{margin:6px 0 0}.formulario textarea{font:inherit;font-size:max(1rem,16px);color:inherit;width:100%;padding:8px 12px;border:1px solid var(--ocre);border-radius:3px;background:var(--fondo);resize:vertical}.formulario input[type=file]{border:0;padding:8px 0}
+.formulario .casilla{display:flex;gap:10px;align-items:flex-start}.formulario .casilla input{width:24px;height:24px;min-height:0;flex:none;margin:2px 0 0}.formulario .casilla[hidden]{display:none}.formulario .boton{margin-top:24px}.formulario .boton:disabled{opacity:.6;cursor:wait}
+.trampa{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.error-forma{border-left:4px solid var(--campo);padding:10px 14px;margin:20px 0 0;background:var(--crema);color:var(--titulo)}#gracias{font-size:1.15rem}

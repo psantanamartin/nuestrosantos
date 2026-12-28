@@ -1064,6 +1064,18 @@ URL:https://nuestrosantos.org/dia/06-21.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:06-22.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240622
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Paulino de Nola
+DESCRIPTION:San Paulino de Nola: https://nuestrosantos.org/santo/paulino-
+ de-nola.html
+URL:https://nuestrosantos.org/dia/06-22.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:06-25.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240625

@@ -814,6 +814,18 @@ URL:https://nuestrosantos.org/dia/05-17.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:05-21.santoral.nuestrosantos.org
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20240521
+DURATION:P1D
+RRULE:FREQ=YEARLY
+SUMMARY:San Mancio de Évora
+DESCRIPTION:San Mancio de Évora: https://nuestrosantos.org/santo/mancio-
+ de-evora.html
+URL:https://nuestrosantos.org/dia/05-21.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:05-22.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240522

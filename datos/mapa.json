@@ -80,8 +80,8 @@
 {"tipo":"sepulcro","n":"Zamora","lat":41.5033,"lon":-5.7556,"s":[["ildefonso-de-toledo","San Ildefonso"],["atilano-de-zamora","San Atilano"],["martin-cid","San Martín Cid"]]},
 {"tipo":"muerte","n":"San Pedro de Montes (León)","lat":42.4461,"lon":-6.5705,"s":[["valerio-del-bierzo","San Valerio del Bierzo"]]},
 {"tipo":"sepulcro","n":"Zaragoza","lat":41.65,"lon":-0.8833,"s":[["lamberto-de-zaragoza","San Lamberto"],["dominguito-de-val","Santo Dominguito de Val"],["pedro-arbues","San Pedro Arbués"],["genoveva-torres","Santa Genoveva Torres"]]},
-{"tipo":"nacimiento","n":"Segovia","lat":40.9481,"lon":-4.1183,"s":[["engracia-de-segovia","Santa Engracia de Segovia"],["frutos-de-segovia","San Frutos"],["alonso-rodriguez","San Alonso Rodríguez"]]},
-{"tipo":"muerte","n":"Caballar (Segovia)","lat":41.1208,"lon":-3.965,"s":[["engracia-de-segovia","Santa Engracia de Segovia"]]},
+{"tipo":"nacimiento","n":"Segovia","lat":40.9481,"lon":-4.1183,"s":[["engracia-de-segovia","Santa Engracia de Segovia"],["frutos-de-segovia","San Frutos"],["alonso-rodriguez","San Alonso Rodríguez"],["valentin-de-segovia","San Valentín de Segovia"]]},
+{"tipo":"muerte","n":"Caballar (Segovia)","lat":41.1208,"lon":-3.965,"s":[["engracia-de-segovia","Santa Engracia de Segovia"],["valentin-de-segovia","San Valentín de Segovia"]]},
 {"tipo":"sepulcro","n":"Segovia","lat":40.9481,"lon":-4.1183,"s":[["engracia-de-segovia","Santa Engracia de Segovia"],["frutos-de-segovia","San Frutos"],["juan-de-la-cruz","San Juan de la Cruz"]]},
 {"tipo":"muerte","n":"Ermita de San Frutos (Segovia)","lat":41.3246,"lon":-3.8794,"s":[["frutos-de-segovia","San Frutos"]]},
 {"tipo":"nacimiento","n":"Tarragona","lat":41.1175,"lon":1.2528,"s":[["prospero-de-tarragona","San Próspero de Tarragona"]]},
@@ -385,5 +385,10 @@
 {"tipo":"nacimiento","n":"Calaf (Barcelona)","lat":41.7326,"lon":1.5135,"s":[["calamanda","Santa Calamanda"]]},
 {"tipo":"sepulcro","n":"Calaf (Barcelona)","lat":41.7326,"lon":1.5135,"s":[["calamanda","Santa Calamanda"]]},
 {"tipo":"nacimiento","n":"Isla de Saltés (Huelva)","lat":37.2003,"lon":-6.9553,"s":[["dunala","San Dúnala"]]},
-{"tipo":"sepulcro","n":"Foz (Lugo)","lat":43.569,"lon":-7.256,"s":[["gonzalo-de-mondonedo","San Gonzalo de Mondoñedo"]]}
+{"tipo":"sepulcro","n":"Foz (Lugo)","lat":43.569,"lon":-7.256,"s":[["gonzalo-de-mondonedo","San Gonzalo de Mondoñedo"]]},
+{"tipo":"sepulcro","n":"Caballar (Segovia)","lat":41.12,"lon":-3.966,"s":[["valentin-de-segovia","San Valentín de Segovia"]]},
+{"tipo":"nacimiento","n":"Villanueva de la Reina (Jaén)","lat":38.006,"lon":-3.916,"s":[["potenciana-de-villanueva","Santa Potenciana"]]},
+{"tipo":"muerte","n":"Villanueva de la Reina (Jaén)","lat":38.006,"lon":-3.916,"s":[["potenciana-de-villanueva","Santa Potenciana"]]},
+{"tipo":"sepulcro","n":"Jaén","lat":37.766,"lon":-3.79,"s":[["potenciana-de-villanueva","Santa Potenciana"]]},
+{"tipo":"sepulcro","n":"Villanueva de la Reina (Jaén)","lat":38.006,"lon":-3.916,"s":[["potenciana-de-villanueva","Santa Potenciana"]]}
 ]

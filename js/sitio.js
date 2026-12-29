@@ -119,6 +119,7 @@ window.Web = Object.assign({
 
   /* Sugerencias al escribir */
   function sugerir(campo) {
+    if (campo.getAttribute('role') == 'combobox') return;  // el de la cabecera ya está puesto al cambiar de página en la vista previa
     const caja = hacer('ul', { className: 'sugerencias', id: 'sugerencias-' + campo.id, hidden: true });
     let activa = -1;
     caja.setAttribute('role', 'listbox'); campo.setAttribute('role', 'combobox'); campo.setAttribute('aria-controls', caja.id); campo.setAttribute('aria-expanded', 'false');
@@ -194,18 +195,9 @@ window.Web = Object.assign({
       if (n) document.documentElement.dataset.letra = n; else delete document.documentElement.dataset.letra;
       guardado('letra', n || null); letra();
     } else if (en('#arriba')) scrollTo({ top: 0, behavior: 'smooth' });
-    else if (b = en('.lupa')) {
-      e.preventDefault();
-      const propio = $('main #q');
-      if (propio) { propio.scrollIntoView({ block: 'center' }); return propio.focus({ preventScroll: true }) }
-      if ($('#panel')) return $('#panel').remove();
-      const campo = hacer('input', { type: 'search', id: 'q-panel', name: 'q', autocomplete: 'off', ariaLabel: 'Buscar un santo, un pueblo o una orden', placeholder: 'Santo, pueblo u oficio' });
-      const f = hacer('form', { className: 'ancho', action: Web.url('/santos.html') }, hacer('div', {}, campo, hacer('button', { className: 'boton', textContent: 'Buscar' })));
-      f.setAttribute('role', 'search'); $('.cabecera').append(hacer('div', { id: 'panel' }, f)); sugerir(campo); campo.focus();
-    }
   });
   document.addEventListener('keydown', e => {
-    if (e.key == 'Escape') $('#globo')?.remove(), $('#panel')?.remove();
+    if (e.key == 'Escape') $('#globo')?.remove();
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || $('.visor') || e.target.closest?.('input,select,textarea,.mapa,.rostros')) return;
     const a = e.key == 'ArrowLeft' ? $('.vecinos [rel=prev]') : e.key == 'ArrowRight' ? $('.vecinos [rel=next]') : null;
     if (a) a.click();
@@ -216,7 +208,7 @@ window.Web = Object.assign({
     const y = scrollY, d = y - y0;
     if (Math.abs(d) < 10) return;
     const b = $('#arriba'); if (b) b.hidden = y < 1200 || d > 0;  // solo al subir: al leer taparía el texto
-    document.body.classList.toggle('escondida', d > 0 && y > 220 && innerWidth <= 760 && !$('#panel')); y0 = y;
+    document.body.classList.toggle('escondida', d > 0 && y > 220 && innerWidth <= 760 && !$('.cabecera .busca :focus')); y0 = y;
   }, { passive: true });
 
   const oscuro = () => { const t = document.documentElement.dataset.theme; return t ? t == 'dark' : matchMedia('(prefers-color-scheme: dark)').matches };
@@ -279,7 +271,7 @@ window.Web = Object.assign({
       const vacia = $('#hoy-imagen'); vacia.addEventListener('error', () => simbolo(vacia), { once: true }); if (!s.i) simbolo(vacia);
       $('#hoy-enlace').href = Web.url(L.length > 1 ? r : `/santo/${s.u}.html`);
       $('#hoy-pie').replaceChildren(hacer('small', { textContent: es ? `Hoy, ${dia(s.f)}` : `Próxima fiesta, ${dia(s.f)}` }), s.t + (L.length > 1 ? ` y ${L.length - 1} más` : ''));
-      $('#proximos').replaceChildren(...resto.slice(0, 4).map(k => { const l = por[k], f = l[0].f; return hacer('li', {}, hacer('a', { href: Web.url(l.length > 1 ? `/dia/${String(f[0]).padStart(2, 0)}-${String(f[1]).padStart(2, 0)}.html` : `/santo/${l[0].u}.html`) }, hacer('time', { textContent: dia(f) }), hacer('b', { textContent: l.length > 2 ? `${l[0].t} y ${l.length - 1} más` : l.map(x => x.t).join(' y ') }))) }));
+      $('#proximos').replaceChildren(...resto.slice(0, 4).map(k => { const l = por[k], f = l[0].f; return hacer('li', {}, hacer('a', { href: Web.url(l.length > 1 ? `/dia/${String(f[0]).padStart(2, 0)}-${String(f[1]).padStart(2, 0)}.html` : `/santo/${l[0].u}.html`) }, hacer('time', {}, hacer('i', { textContent: f[1] }), ' de ' + MESES[f[0] - 1]), hacer('b', { textContent: l.length > 2 ? `${l[0].t} y ${l.length - 1} más` : l.map(x => x.t).join(' y ') }))) }));
     }).catch(() => { });
   }
   const simbolo = im => { im.setAttribute('href', Web.url('/marca/figura.svg')); for (const [a, v] of Object.entries({ x: 40, y: 72, width: 120, height: 180, preserveAspectRatio: 'xMidYMax meet' })) im.setAttribute(a, v) };

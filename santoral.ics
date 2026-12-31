@@ -196,9 +196,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20240129
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Valero
+SUMMARY:San Valero\, Santa Radegunda de Villamayor
 DESCRIPTION:San Valero: https://nuestrosantos.org/santo/valero-de-zaragoz
- a.html
+ a.html\nSanta Radegunda de Villamayor: https://nuestrosantos.org/santo/ra
+ degunda-de-villamayor.html
 URL:https://nuestrosantos.org/dia/01-29.html
 TRANSP:TRANSPARENT
 END:VEVENT

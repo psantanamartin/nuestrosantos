@@ -2003,25 +2003,15 @@ URL:https://nuestrosantos.org/dia/10-19.html
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:10-21.santoral.nuestrosantos.org
-DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20241021
-DURATION:P1D
-RRULE:FREQ=YEARLY
-SUMMARY:Santa Alodia\, Santa Nunilo
-DESCRIPTION:Santa Alodia: https://nuestrosantos.org/santo/alodia.html\nSa
- nta Nunilo: https://nuestrosantos.org/santo/nunilo.html
-URL:https://nuestrosantos.org/dia/10-21.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:10-22.santoral.nuestrosantos.org
 DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241022
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Nancto
-DESCRIPTION:San Nancto: https://nuestrosantos.org/santo/nancto.html
+SUMMARY:Santa Alodia\, Santa Nunilo\, San Nancto
+DESCRIPTION:Santa Alodia: https://nuestrosantos.org/santo/alodia.html\nSa
+ nta Nunilo: https://nuestrosantos.org/santo/nunilo.html\nSan Nancto: http
+ s://nuestrosantos.org/santo/nancto.html
 URL:https://nuestrosantos.org/dia/10-22.html
 TRANSP:TRANSPARENT
 END:VEVENT

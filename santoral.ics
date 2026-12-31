@@ -2054,11 +2054,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241025
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:Santa Engracia de Segovia\, San Frutos\, San Bernardo Calbó
-DESCRIPTION:Santa Engracia de Segovia: https://nuestrosantos.org/santo/en
- gracia-de-segovia.html\nSan Frutos: https://nuestrosantos.org/santo/fruto
- s-de-segovia.html\nSan Bernardo Calbó: https://nuestrosantos.org/santo/b
- ernardo-calbo.html
+SUMMARY:San Frutos\, San Bernardo Calbó
+DESCRIPTION:San Frutos: https://nuestrosantos.org/santo/frutos-de-segovia
+ .html\nSan Bernardo Calbó: https://nuestrosantos.org/santo/bernardo-calb
+ o.html
 URL:https://nuestrosantos.org/dia/10-25.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -2068,9 +2067,10 @@ DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20241026
 DURATION:P1D
 RRULE:FREQ=YEARLY
-SUMMARY:San Valentín de Segovia
-DESCRIPTION:San Valentín de Segovia: https://nuestrosantos.org/santo/val
- entin-de-segovia.html
+SUMMARY:Santa Engracia de Segovia\, San Valentín de Segovia
+DESCRIPTION:Santa Engracia de Segovia: https://nuestrosantos.org/santo/en
+ gracia-de-segovia.html\nSan Valentín de Segovia: https://nuestrosantos.o
+ rg/santo/valentin-de-segovia.html
 URL:https://nuestrosantos.org/dia/10-26.html
 TRANSP:TRANSPARENT
 END:VEVENT

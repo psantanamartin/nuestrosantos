@@ -13,6 +13,9 @@ window.Web = Object.assign({
 {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+  // Palabras corrientes para oficios que en los patronazgos figuran con otro nombre
+  const OFICIOS = [['labrador', 'labriego', 'campesino', 'agricultor'], ['matrona', 'partera', 'comadrona'], ['abogado', 'letrado', 'jurista'], ['marinero', 'marino', 'navegante'], ['anciano', 'jubilado', 'mayores'], ['militar', 'soldado'], ['enfermera', 'enfermero'], ['vinatero', 'bodeguero', 'viticultor'], ['cocinera', 'cocinero'], ['ganadero', 'pastor'], ['torero', 'taurino'], ['cantero', 'albanil'], ['escritor', 'periodista']];
+  const igual = x => { const r = x.replace(/e?s$/, ''), g = r.length > 4 && OFICIOS.find(l => l.some(y => y.startsWith(r) || r.startsWith(y))); return g ? [x, ...g] : [x] };
   const guardado = (c, v) => { try { if (v === undefined) return localStorage.getItem(c); if (v === null) localStorage.removeItem(c); else localStorage.setItem(c, v) } catch (e) { return null } };
   const hacer = (etiqueta, props = {}, ...hijos) => { const e = Object.assign(document.createElement(etiqueta), props); e.append(...hijos); return e };
   const cache = {};
@@ -225,8 +228,8 @@ window.Web = Object.assign({
     // Filtro de las páginas con listas largas
     const filtro = $('#filtro');
     if (filtro) filtro.addEventListener('input', () => {
-      const p = norma(filtro.value).split(/\s+/).filter(Boolean); let n = 0;
-      for (const li of $$(filtro.dataset.filtra)) { li.hidden = !p.every(x => norma(li.textContent).includes(x)); n += !li.hidden }
+      const p = norma(filtro.value).split(/\s+/).filter(Boolean).map(x => $('#oficios') ? igual(x) : [x]); let n = 0;
+      for (const li of $$(filtro.dataset.filtra)) { const t = norma(li.textContent); li.hidden = !p.every(x => x.some(y => t.includes(y))); n += !li.hidden }
       for (const s of $$('.alfabeto')) { s.hidden = !$('li:not([hidden])', s); if (s.tagName == 'DETAILS') s.open = p.length > 0 && !s.hidden }
       const otros = $('#extranjero'); if (otros) otros.hidden = !$('details.alfabeto:not([hidden])');
       $('#sin-filtro').hidden = n > 0;
@@ -234,6 +237,12 @@ window.Web = Object.assign({
     // Un enlace a un apartado plegado lo abre
     const abrir = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.tagName == 'DETAILS') { e.open = true; e.scrollIntoView() } };
     abrir(); addEventListener('hashchange', abrir);
+    // Menús que se deslizan de lado: se ve la sección actual y se difumina el borde por donde siguen
+    for (const m of $$('.subnav,.indice div')) {
+      const borde = () => { m.classList.toggle('sigue', m.scrollLeft + m.clientWidth < m.scrollWidth - 4); m.classList.toggle('viene', m.scrollLeft > 4) };
+      const a = $('[aria-current]', m); if (a) m.scrollLeft = a.offsetLeft - m.offsetLeft - (m.clientWidth - a.offsetWidth) / 2;
+      borde(); m.addEventListener('scroll', borde, { passive: true }); addEventListener('resize', borde); document.fonts?.ready.then(borde);
+    }
     // Índice de la ficha: marca el apartado que se está leyendo
     const enlaces = $$('.indice a');
     if (enlaces.length && 'IntersectionObserver' in window) {
@@ -242,7 +251,13 @@ window.Web = Object.assign({
     }
     // Calendario: hoy
     const h = new Date, hoy = [h.getMonth() + 1, h.getDate()], celda = $(`[data-dia="${hoy.join('-')}"]`);
-    if (celda) { celda.classList.add('hoy-dia'); celda.setAttribute('aria-current', 'date'); $('[data-hoy]')?.addEventListener('click', e => { e.preventDefault(); celda.scrollIntoView({ block: 'center', behavior: 'smooth' }) }) }
+    if (celda) { celda.classList.add('hoy-dia'); celda.setAttribute('aria-current', 'date') }
+    const ver = $('[data-hoy]');
+    if (celda && ver) {
+      const todas = $$('[data-dia]'), i = todas.indexOf(celda), sig = [...todas.slice(i), ...todas.slice(0, i)].find(x => x.href), f = sig.dataset.dia.split('-').map(Number);
+      ver.href = sig.href;
+      if (sig != celda) { ver.textContent = `Ver la próxima, el ${dia(f)}`; $('#hoy-dice').textContent = `Hoy, ${dia(hoy)}, no hay fiesta de ningún santo de esta colección.`; $('#hoy-dice').hidden = false }
+    }
     // Añadir el calendario: Android no entiende webcal, y la aplicación de Google solo admite suscribirse desde un ordenador
     const cal = $('#al-calendario');
     if (cal) {
